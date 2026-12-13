@@ -1,0 +1,78 @@
+---
+title: Insert Coin Button
+description: A button you press by dropping a coin into its slot. The coin rattles while the work runs, then the credit light comes on.
+---
+
+<ComponentPreview name="insert-coin-button">
+  <LazyDemo name="InsertCoinButtonDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/insert-coin-button), with sound.
+
+## Usage
+
+```tsx
+import { InsertCoinButton } from "@/components/ui/insert-coin-button";
+
+export function StartGame() {
+  return (
+    <InsertCoinButton
+      type="button"
+      label="Start game"
+      onPress={async () => {
+        const res = await fetch("/api/start", { method: "POST" });
+        if (!res.ok) throw new Error("Could not start");
+      }}
+    />
+  );
+}
+```
+
+## How it behaves
+
+- Pressing the button drops the coin into the slot.
+- If `onPress` returns a promise, the coin rattles in the mech while it runs.
+- When the promise resolves, the credit light comes on and the label reads `successLabel`.
+- When it rejects, or `onPress` throws, the coin drops back out and the label reads `errorLabel`.
+- If `onPress` returns anything else, the press counts as a success once the coin lands.
+- After `resetAfter` milliseconds the button goes back to its label. `0` keeps the result showing.
+- While the coin is falling or the promise is pending, further presses are ignored and do not submit the form.
+- It is a submit button by default. Pass `type="button"` when it is not in a form, or call `event.preventDefault()` in `onPress` to stop the submit.
+
+## Keyboard
+
+| Key     | Action                     |
+| ------- | -------------------------- |
+| `Tab`   | Moves focus to the button. |
+| `Enter` | Presses the button.        |
+| `Space` | Presses the button.        |
+
+## Accessibility
+
+- Underneath is one real `<button>`, named by its visible `label`. `aria-label` and `aria-labelledby` pass through.
+- While busy it has `aria-busy` and `aria-disabled`, but keeps focus.
+- A polite live region outside the button reads out `pendingLabel`, `successLabel` and `errorLabel`, so the status never joins the button's name.
+- The coin, slot and credit light are hidden from screen readers.
+- The button is 48px tall, above the 44px touch target.
+
+## Reduced motion
+
+With reduced motion switched on the coin does not fall or bounce back. It fades out of the slot and fades back in on an error, and the slot does not shake while pending. The button does not shrink when pressed.
+
+## Props
+
+Every other `<button>` prop, such as `name`, `value`, `form` and `aria-label`, passes through to the native button.
+
+| Prop            | Type                                     | Default           | What it does                                                               |
+| --------------- | ---------------------------------------- | ----------------- | -------------------------------------------------------------------------- |
+| `label`         | `string`                                 | `"Insert coin"`   | Visible label and accessible name.                                         |
+| `onPress`       | `(event: MouseEvent) => unknown`         |                   | Runs on press. Return a promise to show pending, reject to fail.           |
+| `onPhaseChange` | `(phase: InsertCoinButtonPhase) => void` |                   | Called with `"idle"`, `"dropping"`, `"pending"`, `"success"` or `"error"`. |
+| `resetAfter`    | `number`                                 | `1600`            | Milliseconds the result shows before it resets. `0` keeps it.              |
+| `pendingLabel`  | `string`                                 | `"Counting coin"` | Text shown while the promise is pending.                                   |
+| `successLabel`  | `string`                                 | `"Credit 1"`      | Text shown after a success.                                                |
+| `errorLabel`    | `string`                                 | `"Coin returned"` | Text shown after a failure.                                                |
+| `type`          | `"submit" \| "button" \| "reset"`        | `"submit"`        | Native button type.                                                        |
+| `disabled`      | `boolean`                                | `false`           | Disables the button.                                                       |
+| `muted`         | `boolean`                                | `false`           | Silences this input only.                                                  |
+| `className`     | `string`                                 |                   | Classes on the button.                                                     |

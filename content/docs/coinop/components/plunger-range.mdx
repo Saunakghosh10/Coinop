@@ -1,0 +1,52 @@
+---
+title: Plunger Range
+description: A number range set with a pinball plunger. Pull back, let go, and the ball stops on the value.
+---
+
+<ComponentPreview name="plunger-range">
+  <LazyDemo name="PlungerRangeDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/plunger-range), with sound.
+
+## Usage
+
+```tsx
+import { PlungerRange } from "@/components/ui/plunger-range";
+
+export function TeamSize() {
+  return (
+    <>
+      <label htmlFor="team-size">Team size</label>
+      <PlungerRange id="team-size" name="teamSize" min={1} max={50} />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- Drag the plunger back and let go. The further you pull, the further the ball rolls, and a marker shows where it will stop before you let go. The value changes when you let go.
+- Click the lane to roll the ball straight to that spot.
+- It is a real `<input type="range">`: the arrow keys, Page Up, Page Down, Home and End move the ball, and screen readers announce the value.
+- The number in the display is a real number field. Type a value and press **Enter** (or leave the field) and the plunger fires the ball to it. **Escape** drops what you typed.
+- Pass `name` to post the value with a form, and `invalid` to mark it wrong after validation.
+- With **reduced motion** switched on the ball moves straight to the value and the plunger stays still.
+
+## Props
+
+| Prop            | Type                      | Default                         | What it does                                         |
+| --------------- | ------------------------- | ------------------------------- | ---------------------------------------------------- |
+| `min`           | `number`                  | `0`                             | Lowest value.                                        |
+| `max`           | `number`                  | `100`                           | Highest value.                                       |
+| `step`          | `number`                  | `1`                             | Values snap to this step.                            |
+| `value`         | `number`                  |                                 | Controlled value.                                    |
+| `defaultValue`  | `number`                  | `min`                           | Initial value when uncontrolled.                     |
+| `onValueChange` | `(value: number) => void` |                                 | Called on release, on each key and on a typed value. |
+| `disabled`      | `boolean`                 | `false`                         | Disables the control.                                |
+| `invalid`       | `boolean`                 | `false`                         | Marks the value as wrong.                            |
+| `muted`         | `boolean`                 | `false`                         | Silences this input only.                            |
+| `name`          | `string`                  |                                 | Posts the value with a form.                         |
+| `id`            | `string`                  |                                 | Goes on the range input, for `<label htmlFor>`.      |
+| `numberLabel`   | `string`                  | `"Exact value"`                 | Accessible name of the number field.                 |
+| `hint`          | `string`                  | `"Pull the plunger and let go"` | The short line above the plunger.                    |

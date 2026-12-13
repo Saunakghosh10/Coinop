@@ -1,0 +1,25 @@
+{
+  "title": "Components",
+  "pages": [
+    "index",
+    "slingshot-submit",
+    "slot-otp",
+    "claw-select",
+    "plunger-range",
+    "scratch-password",
+    "safe-dial",
+    "roulette-date-picker",
+    "whack-a-mole-multiselect",
+    "dpad-stepper",
+    "high-score-input",
+    "token-counter",
+    "skee-ball-rating",
+    "gumball-color-picker",
+    "pachinko-radio",
+    "ticket-progress",
+    "marquee-field",
+    "joystick-pad",
+    "insert-coin-button",
+    "coin-drop-toggle"
+  ]
+}

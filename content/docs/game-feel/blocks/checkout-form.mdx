@@ -1,0 +1,23 @@
+---
+title: Checkout Form
+description: "A plain shadcn checkout with game feel: ticking stepper, rolling total, shake on a bad email, juicy pay button."
+---
+
+<ComponentPreview name="checkout-form">
+  <LazyDemo name="CheckoutFormDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/checkout-form.json
+```
+
+## What it shows
+
+- The seat buttons squash and tick, and the seat count pops when it changes.
+- The total rolls to its new value.
+- Paying with a bad email shakes the form and buzzes once, next to a written error and `aria-invalid`.
+- Paying shows a spinner, then a drawn check and a chime. No reward: paying is serious.

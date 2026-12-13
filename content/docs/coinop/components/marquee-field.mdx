@@ -1,0 +1,74 @@
+---
+title: Marquee Field
+description: A form field whose label hangs on an arcade marquee sign. Wrap any input, select or textarea. The bulbs warm on focus, chase round the sign on success and blink red on an error.
+---
+
+<ComponentPreview name="marquee-field">
+  <LazyDemo name="MarqueeFieldDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/marquee-field), with sound.
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { MarqueeField } from "@/components/ui/marquee-field";
+
+export function HandleField() {
+  const [error, setError] = React.useState("");
+  return (
+    <MarqueeField
+      label="Player handle"
+      description="3 to 12 letters or digits."
+      message={error}
+      status={error ? "error" : "idle"}
+      required
+    >
+      <Input name="handle" autoComplete="username" />
+    </MarqueeField>
+  );
+}
+```
+
+## How it behaves
+
+- `MarqueeField` is a wrapper, not an input. Put one field inside it: a shadcn `Input`, a `Select` trigger, a `Textarea`, or another Coinop input.
+- The label sits on the sign as a real `<label>`, tied to the field. The help text and the message are linked with `aria-describedby`. If the field has no `id`, one is generated.
+- The bulbs round the sign warm up while the field, or anything inside it, has focus, and go dark when focus leaves.
+- Set `status="success"`: the bulbs chase round the sign once with soft ticks, then a chime, and stay lit green-gold.
+- Set `status="error"`: the bulbs blink red three times with the deny sound, the field gets `aria-invalid`, and the message turns red.
+- `required` adds a quiet "Required" note on the sign. It does not set `required` on the field; do that yourself if you want the browser to check it.
+- Changing the status back to `"idle"` puts the sign back to its resting state without a sound.
+
+## Keyboard
+
+The wrapper adds no keys. Every key belongs to the field inside it, and clicking the label focuses the field.
+
+## Accessibility
+
+- The label is a native `<label htmlFor>`, so the field has a visible, programmatic name.
+- Description and message are read after the label through `aria-describedby`.
+- The message sits in a polite live region, so a new error or success line is announced when it appears.
+- On `status="error"` the field gets `aria-invalid`, unless you set it yourself.
+- The bulbs are decoration and hidden from screen readers. Color is never the only signal: the message text says what happened.
+- Sound is off until the first click or key press, and the `muted` prop silences this field only.
+
+## Reduced motion
+
+With **reduced motion** switched on, the bulbs do not chase or blink. They fade to their new state once.
+
+## Props
+
+| Prop          | Type                             | Default  | What it does                                                                        |
+| ------------- | -------------------------------- | -------- | ----------------------------------------------------------------------------------- |
+| `label`       | `ReactNode`                      |          | Text on the sign.                                                                   |
+| `children`    | `ReactNode`                      |          | The field. A single element gets `id`, `aria-describedby` and `aria-invalid` added. |
+| `htmlFor`     | `string`                         |          | Id of the field, when it is not the only child.                                     |
+| `description` | `ReactNode`                      |          | Help text under the field.                                                          |
+| `message`     | `ReactNode`                      |          | The result under the field: what is wrong, or that it passed.                       |
+| `status`      | `"idle" \| "success" \| "error"` | `"idle"` | Set after you have checked the value.                                               |
+| `required`    | `boolean`                        | `false`  | Adds a quiet "Required" note on the sign.                                           |
+| `bulbs`       | `number`                         | `12`     | Bulbs along the top and the bottom edge of the sign.                                |
+| `muted`       | `boolean`                        | `false`  | Silences this field only.                                                           |
+| `className`   | `string`                         |          | Classes for the wrapper.                                                            |

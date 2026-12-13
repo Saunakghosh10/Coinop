@@ -1,0 +1,47 @@
+---
+title: useShake
+description: "The error head-shake for a field or a whole form, with a short buzz."
+---
+
+<ComponentPreview name="use-shake">
+  <LazyDemo name="UseShakeDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/use-shake.json
+```
+
+## Usage
+
+```tsx
+import { useShake } from "@/hooks/use-shake";
+
+const [ref, shake] = useShake<HTMLFormElement>();
+
+<form
+  ref={ref}
+  onSubmit={(event) => {
+    if (!valid) {
+      event.preventDefault();
+      shake();
+    }
+  }}
+/>;
+```
+
+## How it behaves
+
+- Moves 6px side to side, a little less each time, and stops exactly where it started.
+- Always pair it with written error text and `aria-invalid`. The shake is never the only signal.
+- Under reduced motion the element dims for a moment instead of moving.
+
+## Props
+
+| Option     | Type                | Default  |
+| ---------- | ------------------- | -------- |
+| `sound`    | `SoundName \| null` | `"deny"` |
+| `distance` | `number`            | `6`      |

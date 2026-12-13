@@ -1,0 +1,40 @@
+---
+title: Success Check
+description: "A check mark that draws itself and lands with a small settle."
+---
+
+<ComponentPreview name="success-check">
+  <LazyDemo name="SuccessCheckDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/success-check.json
+```
+
+## Usage
+
+```tsx
+import { SuccessCheck } from "@/components/ui/success-check";
+
+<SuccessCheck show={saved} className="text-green-600" />;
+```
+
+## How it behaves
+
+- The ring draws, then the tick, then the mark settles from 96%.
+- It uses `currentColor`, so color it with a text class.
+- It is hidden while `show` is false, and plays only when `show` turns true after the first render.
+- Under reduced motion it fades in already drawn.
+
+## Props
+
+| Prop    | Type                | Default   |
+| ------- | ------------------- | --------- |
+| `show`  | `boolean`           |           |
+| `size`  | `number`            | `24`      |
+| `label` | `string`            | `"Done"`  |
+| `sound` | `SoundName \| null` | `"chime"` |

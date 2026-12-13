@@ -1,0 +1,38 @@
+---
+title: usePop
+description: "A small pop whenever a value changes, for counters, badges and totals."
+---
+
+<ComponentPreview name="use-pop">
+  <LazyDemo name="UsePopDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/use-pop.json
+```
+
+## Usage
+
+```tsx
+import { usePop } from "@/hooks/use-pop";
+
+const ref = usePop<HTMLSpanElement>(count);
+return <span ref={ref}>{count}</span>;
+```
+
+## How it behaves
+
+- Never pops on the first render, so a page that loads with a value stays still.
+- Peaks at 1.12 (capped at 1.2). Use it on small things: a count, a badge, an icon.
+- Under reduced motion the element fades up from half opacity instead.
+
+## Props
+
+| Option  | Type        | Default |
+| ------- | ----------- | ------- |
+| `sound` | `SoundName` | none    |
+| `scale` | `number`    | `1.12`  |

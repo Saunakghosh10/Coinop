@@ -1,0 +1,47 @@
+---
+title: Claw Select
+description: A single-choice select drawn as a claw machine. The claw grabs the option you pick.
+---
+
+<ComponentPreview name="claw-select">
+  <LazyDemo name="ClawSelectDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/claw-select), with sound.
+
+## Usage
+
+```tsx
+import { ClawSelect } from "@/components/ui/claw-select";
+
+const plans = [
+  { label: "Free", value: "free" },
+  { label: "Solo", value: "solo" },
+  { label: "Team", value: "team" },
+];
+
+export function PlanPicker() {
+  return <ClawSelect aria-label="Plan" name="plan" options={plans} />;
+}
+```
+
+## How it behaves
+
+- The claw follows the option you point at or move to with the arrow keys.
+- Click an option, or press **Enter** or **Space**, and the claw drops, grabs the capsule and carries it to the prize bin. The value changes the moment you choose, not when the animation ends.
+- It is a `listbox` with `option` children: arrow keys, Home and End move, and the active option is announced.
+- Pass `name` to post the value with a form.
+- With **reduced motion** switched on the capsule cross-fades into the bin and the claw stays still.
+- It suits a short list, up to about six options. Use a normal select for longer ones.
+
+## Props
+
+| Prop            | Type                                                 | Default | What it does                                   |
+| --------------- | ---------------------------------------------------- | ------- | ---------------------------------------------- |
+| `options`       | `{ value: string; label: string; color?: string }[]` |         | The choices. `color` tints the capsule.        |
+| `value`         | `string \| null`                                     |         | Controlled value. `null` means nothing picked. |
+| `defaultValue`  | `string \| null`                                     |         | Initial value when uncontrolled.               |
+| `onValueChange` | `(value: string) => void`                            |         | Called when an option is chosen.               |
+| `disabled`      | `boolean`                                            | `false` | Disables the control.                          |
+| `muted`         | `boolean`                                            | `false` | Silences this input only.                      |
+| `name`          | `string`                                             |         | Adds a hidden input for form posts.            |

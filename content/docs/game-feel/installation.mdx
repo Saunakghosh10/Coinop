@@ -1,0 +1,43 @@
+---
+title: Installation
+description: "Add the game-feel skill to your coding agent and the recipes to a shadcn project."
+---
+
+## The skill
+
+Install the skill for your agent with the [skills CLI](https://github.com/vercel-labs/skills). Until the repository is public, point it at a local copy of the `skills/game-feel` folder.
+
+```bash
+npx skills add Saunakghosh10/Coinop --skill game-feel
+```
+
+Then ask your agent something like "add game feel to the checkout form" or "make this settings page feel more satisfying". The skill decides which beats each action gets and installs the recipes below.
+
+## The recipes
+
+You need a React project set up with [shadcn/ui](https://ui.shadcn.com/docs/installation) and Tailwind CSS 4. Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/juicy-button.json
+npx shadcn@latest add http://localhost:3000/r/use-press.json
+npx shadcn@latest add http://localhost:3000/r/use-shake.json
+npx shadcn@latest add http://localhost:3000/r/use-pop.json
+npx shadcn@latest add http://localhost:3000/r/count-up.json
+npx shadcn@latest add http://localhost:3000/r/success-check.json
+npx shadcn@latest add http://localhost:3000/r/reward-burst.json
+```
+
+Every recipe also adds two shared files, once:
+
+- `lib/game-feel.ts`: the durations and curves every recipe uses.
+- `lib/coinop.ts`: the synthesised sound engine, the global mute and the reduced-motion hook.
+
+## The blocks
+
+Three example blocks show the recipes together on real screens:
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/checkout-form.json
+npx shadcn@latest add http://localhost:3000/r/settings-toggles.json
+npx shadcn@latest add http://localhost:3000/r/empty-state.json
+```

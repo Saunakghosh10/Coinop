@@ -1,0 +1,76 @@
+---
+title: Token Counter
+description: A character budget held as tokens in a coin tube. Every few characters you type spend a token.
+---
+
+<ComponentPreview name="token-counter">
+  <LazyDemo name="TokenCounterDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/token-counter), with sound.
+
+## Usage
+
+```tsx
+import { TokenCounter } from "@/components/ui/token-counter";
+
+export function NoteField() {
+  return (
+    <>
+      <label htmlFor="note">Note</label>
+      <TokenCounter id="note" name="note" limit={160} perToken={10} />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- The text lives in a real `<textarea>`, so typing, paste, autofill and form posts work as usual.
+- The tube beside it holds the budget: `limit` characters split into tokens of `perToken` characters each. The first character of a token spends it, and a coin drops out of the bottom of the tube.
+- Deleting text puts the coins back. A paste that spends several tokens at once rattles them out together.
+- Typing past the limit is allowed. The tube is empty, the counter says how many characters are over and the field is marked invalid.
+- Pass `enforce` to stop typing at the limit instead. The browser blocks the extra characters and the tube buzzes.
+- The tube draws at most 40 coins. With a bigger budget, each coin stands for several tokens.
+
+## Keyboard
+
+| Key           | What it does                            |
+| ------------- | --------------------------------------- |
+| Any character | Types into the field and spends tokens. |
+| `Backspace`   | Deletes text and puts tokens back.      |
+| `Tab`         | Moves focus on, as in any textarea.     |
+
+The tube has no controls of its own, so there is nothing else to reach.
+
+## Accessibility
+
+- Give the textarea a name with `<label htmlFor>`, `aria-label` or `aria-labelledby`.
+- The counter below the field ("12 tokens left") is linked with `aria-describedby`, so screen readers read it with the field.
+- A polite live region speaks only when it matters: each of the last `warnAt` tokens, running out, going over the limit and coming back under.
+- Over the limit, or with `status="error"`, the textarea gets `aria-invalid`.
+- The tube is hidden from assistive tech because the counter says the same thing.
+
+## Reduced motion
+
+With **reduced motion** switched on, coins fade out of the tube in place instead of dropping, and the over-limit shake is skipped.
+
+## Props
+
+| Prop            | Type                             | Default  | What it does                                        |
+| --------------- | -------------------------------- | -------- | --------------------------------------------------- |
+| `limit`         | `number`                         | `200`    | Character budget.                                   |
+| `perToken`      | `number`                         | `10`     | Characters each token pays for.                     |
+| `enforce`       | `boolean`                        | `false`  | Stops typing at the limit instead of running over.  |
+| `warnAt`        | `number`                         | `3`      | Tokens left before the live region starts counting. |
+| `value`         | `string`                         |          | Controlled value.                                   |
+| `defaultValue`  | `string`                         | `""`     | Initial value when uncontrolled.                    |
+| `onValueChange` | `(value: string) => void`        |          | Called with the new text on every change.           |
+| `status`        | `"idle" \| "success" \| "error"` | `"idle"` | `"error"` marks the field invalid.                  |
+| `rows`          | `number`                         | `4`      | Visible rows of the textarea.                       |
+| `disabled`      | `boolean`                        | `false`  | Disables the control.                               |
+| `muted`         | `boolean`                        | `false`  | Silences this input only.                           |
+| `name`          | `string`                         |          | Posts the value with a form.                        |
+| `id`            | `string`                         |          | Goes on the textarea, for `<label htmlFor>`.        |
+
+Every other `<textarea>` prop, including `onChange` and `ref`, is passed through.

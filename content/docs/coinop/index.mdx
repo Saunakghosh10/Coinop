@@ -1,0 +1,34 @@
+---
+title: Introduction
+description: Form inputs that play like arcade machines, installed with the shadcn CLI.
+---
+
+coinop is a small [shadcn registry](https://ui.shadcn.com/docs/registry) of form inputs you can play. Each one is a real form control underneath, so it still works from the keyboard, with a screen reader and inside a normal `<form>`.
+
+## The inputs
+
+- [Slingshot Submit](/docs/coinop/components/slingshot-submit): a submit button you fire at a target.
+- [Slot OTP](/docs/coinop/components/slot-otp): a one-time-code input whose reels spin to each digit.
+- [Claw Select](/docs/coinop/components/claw-select): a select where a claw grabs your choice.
+- [Plunger Range](/docs/coinop/components/plunger-range): a number range you set by pulling a pinball plunger.
+- [Scratch Password](/docs/coinop/components/scratch-password): a password field whose characters are scratch-off foil tiles.
+- [Safe Dial](/docs/coinop/components/safe-dial): a PIN you enter by turning a safe's combination dial.
+
+## What every input does
+
+- **Works without the game.** A click or the keyboard always gets the job done. The game is an extra way in, never the only one.
+- **Makes its own sound.** Every sound is synthesised in the browser with the Web Audio API. There are no audio files to host.
+- **Can be muted.** Pass `muted` to one input, or call `setMuted(true)` to silence all of them. The choice is remembered in the browser.
+- **Has sound packs.** Switch every input between seven [sound packs](/docs/coinop/sound-packs), from arcade to glass.
+- **Respects reduced motion.** Flights, spins and swings become short cross-fades.
+- **Uses your theme.** Colours come from the shadcn tokens, so light and dark mode follow your app.
+- **Has no extra dependencies.** Only React and your `cn` helper.
+
+## Where the ideas come from
+
+Two projects from the shadcn-labs organisation, both MIT licensed:
+
+- [sensory-ui](https://github.com/shadcn-labs/sensory-ui) builds interface sounds from oscillators and noise instead of audio files. The sound module here is written from scratch using the same approach.
+- [form-builder](https://github.com/shadcn-labs/form-builder) has a file upload you play as a basketball shot. That is the idea of a playable input. No code is copied from it.
+
+The site is built on [startercn](https://github.com/shadcn-labs/startercn), the shadcn-labs registry starter.

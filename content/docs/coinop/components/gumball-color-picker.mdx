@@ -1,0 +1,76 @@
+---
+title: Gumball Color Picker
+description: A colour picker in a gumball machine. Pick a colour and a gumball of it drops into the tray.
+---
+
+<ComponentPreview name="gumball-color-picker">
+  <LazyDemo name="GumballColorPickerDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/gumball-color-picker), with sound.
+
+## Usage
+
+```tsx
+import { GumballColorPicker } from "@/components/ui/gumball-color-picker";
+
+export function CardColour() {
+  return (
+    <GumballColorPicker
+      aria-label="Card colour"
+      name="colour"
+      defaultValue="lime"
+      colors={[
+        { value: "lime", label: "Lime", color: "oklch(0.72 0.17 145)" },
+        { value: "ink", label: "Ink", color: "oklch(0.3 0.03 260)" },
+        { value: "coral", label: "Coral", color: "oklch(0.7 0.16 30)" },
+      ]}
+    />
+  );
+}
+```
+
+## How it behaves
+
+- Every gumball in the globe is a real radio button. Click or tap one to pick it.
+- Picking a colour turns the crank, and a gumball of that colour drops into the tray.
+- The crank is a button. Each turn moves the pick to the next colour, wrapping round at the end.
+- The radios share one `name`, so the picked `value` posts with a form, and `required` blocks an empty submit.
+- Pass your own `colors`. Up to nine fit, three to a row.
+
+## Keyboard
+
+| Key                        | Action                                          |
+| -------------------------- | ----------------------------------------------- |
+| `Tab`                      | Moves to the picked gumball, then to the crank. |
+| `Arrow keys`               | Pick the next or previous colour.               |
+| `Space`                    | Picks the focused gumball.                      |
+| `Enter` or `Space` (crank) | Turns the crank to the next colour.             |
+
+## Accessibility
+
+- The globe is a `radiogroup` named by `aria-label` or `aria-labelledby`. Each radio is named by its colour's `label`.
+- A polite live region reads out each pick, such as "Lime gumball".
+- The focused gumball gets a ring, and the picked one an outline, so the state never depends on colour alone.
+- Each gumball and the crank are 44px touch targets.
+
+## Reduced motion
+
+With reduced motion switched on the crank does not turn and the gumball does not fall or bounce. The new gumball fades into the tray.
+
+## Props
+
+| Prop              | Type                      | Default                                | What it does                                |
+| ----------------- | ------------------------- | -------------------------------------- | ------------------------------------------- |
+| `colors`          | `GumballColor[]`          | Six candy colours                      | `{ value, label, color }` for each gumball. |
+| `value`           | `string`                  |                                        | Controlled value.                           |
+| `defaultValue`    | `string`                  |                                        | Initial value when uncontrolled.            |
+| `onValueChange`   | `(value: string) => void` |                                        | Called with the picked colour's `value`.    |
+| `required`        | `boolean`                 | `false`                                | Requires a pick when the form is submitted. |
+| `disabled`        | `boolean`                 | `false`                                | Disables the control.                       |
+| `muted`           | `boolean`                 | `false`                                | Silences this input only.                   |
+| `name`            | `string`                  | Generated                              | Posts the value with a form.                |
+| `id`              | `string`                  |                                        | Goes on the radio group.                    |
+| `aria-label`      | `string`                  | `"Colour"`                             | Accessible name of the radio group.         |
+| `aria-labelledby` | `string`                  |                                        | Names the group from another element.       |
+| `crankLabel`      | `string`                  | `"Turn the crank for the next colour"` | Accessible name of the crank button.        |

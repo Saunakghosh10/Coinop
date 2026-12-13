@@ -1,0 +1,678 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "coinop",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "slingshot-submit",
+      "type": "registry:ui",
+      "title": "Slingshot Submit",
+      "description": "A submit button you fire at a target. Drag the pellet back and let go; a click or Enter takes an assisted shot. Synthesised sound, reduced-motion path.",
+      "categories": ["button", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/slingshot-submit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slingshot-submit.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "slot-otp",
+      "type": "registry:ui",
+      "title": "Slot OTP",
+      "description": "A one-time-code input drawn as a slot machine. Reels spin to each digit you type, tick and clunk into place, and pay out when the code is right.",
+      "categories": ["input", "otp", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/slot-otp.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slot-otp.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "claw-select",
+      "type": "registry:ui",
+      "title": "Claw Select",
+      "description": "A single-choice select drawn as a claw machine. The claw follows the option you point at, grabs the one you pick and drops it in the prize bin.",
+      "categories": ["select", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/claw-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/claw-select.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "plunger-range",
+      "type": "registry:ui",
+      "title": "Plunger Range",
+      "description": "A number range input played as a pinball plunger. Pull back and let go, and the ball rolls to the value. A real range input and number field underneath.",
+      "categories": ["slider", "input", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/plunger-range.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/plunger-range.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "scratch-password",
+      "type": "registry:ui",
+      "title": "Scratch Password",
+      "description": "A password field where every character is a scratch-off foil tile. Rub one to peek; a show/hide button does it in one press. A real password input underneath.",
+      "categories": ["input", "password", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/scratch-password.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-password.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "safe-dial",
+      "type": "registry:ui",
+      "title": "Safe Dial",
+      "description": "A PIN input entered by turning a safe's combination dial. Turn a digit under the marker and press Set. A real text input and a real slider underneath.",
+      "categories": ["input", "pin", "otp", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/safe-dial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/safe-dial.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "roulette-date-picker",
+      "type": "registry:ui",
+      "title": "Roulette Date Picker",
+      "description": "A date input played on a roulette wheel. Spin the wheel and the ball lands on the day, with month and year steppers. A real text input underneath.",
+      "categories": ["input", "date", "picker", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/roulette-date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/roulette-date-picker.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "whack-a-mole-multiselect",
+      "type": "registry:ui",
+      "title": "Whack-a-Mole Multiselect",
+      "description": "A checkbox group played as whack-a-mole. Bonk a mole to pick it and it pops up; bonk it again to drop it. Real checkboxes underneath.",
+      "categories": ["input", "checkbox", "multiselect", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/whack-a-mole-multiselect.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/whack-a-mole-multiselect.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "dpad-stepper",
+      "type": "registry:ui",
+      "title": "D-pad Stepper",
+      "description": "A number input played on an arcade D-pad: up and down step by one, left and right by ten, on a seven-segment readout. A real number input underneath.",
+      "categories": ["input", "number", "stepper", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/dpad-stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dpad-stepper.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "high-score-input",
+      "type": "registry:ui",
+      "title": "High Score Input",
+      "description": "Arcade initials entry. Roll each letter reel to a letter and press Set, like signing a high score table. A real text input underneath.",
+      "categories": ["input", "text", "name", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/high-score-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/high-score-input.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "token-counter",
+      "type": "registry:ui",
+      "title": "Token Counter",
+      "description": "A character budget held as tokens in a coin tube. Every few characters you type spend a token and a coin drops out. A real textarea underneath.",
+      "categories": ["input", "textarea", "text", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/token-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/token-counter.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "skee-ball-rating",
+      "type": "registry:ui",
+      "title": "Skee-Ball Rating",
+      "description": "A 1 to 5 rating you give by rolling a ball up a skee-ball lane into a numbered ring. A real radio group underneath.",
+      "categories": ["input", "rating", "radio", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/skee-ball-rating.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skee-ball-rating.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "gumball-color-picker",
+      "type": "registry:ui",
+      "title": "Gumball Color Picker",
+      "description": "A colour picker in a gumball machine. Pick a colour and a gumball of it drops into the tray. Real radio buttons underneath.",
+      "categories": ["input", "color", "radio", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/gumball-color-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gumball-color-picker.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "pachinko-radio",
+      "type": "registry:ui",
+      "title": "Pachinko Radio",
+      "description": "A radio group where a ball drops through a field of pegs into the slot you picked. Real native radios underneath.",
+      "categories": ["input", "radio", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/pachinko-radio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pachinko-radio.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "ticket-progress",
+      "type": "registry:ui",
+      "title": "Ticket Progress",
+      "description": "Step progress as prize tickets. Every finished step feeds a ticket out of the machine. A real progress element underneath.",
+      "categories": ["progress", "steps", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/ticket-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ticket-progress.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "marquee-field",
+      "type": "registry:ui",
+      "title": "Marquee Field",
+      "description": "A form field wrapper whose label hangs on an arcade marquee sign. Bulbs warm on focus, chase on success and blink red on an error. Wraps any input.",
+      "categories": ["field", "label", "form", "validation", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/marquee-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-field.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "joystick-pad",
+      "type": "registry:ui",
+      "title": "Joystick Pad",
+      "description": "A 2D value, like a focal point, steered with an arcade joystick or placed by tapping the field. Two real range sliders underneath.",
+      "categories": ["input", "slider", "position", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/joystick-pad.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/joystick-pad.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "insert-coin-button",
+      "type": "registry:ui",
+      "title": "Insert Coin Button",
+      "description": "A button you press by dropping a coin into its slot. The coin rattles while the work runs, then the credit light comes on. A real button underneath.",
+      "categories": ["button", "submit", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/insert-coin-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/insert-coin-button.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "coin-drop-toggle",
+      "type": "registry:ui",
+      "title": "Coin Drop Toggle",
+      "description": "An on/off switch flipped by a falling coin that tips a lever. A real switch button underneath, and it posts with a form.",
+      "categories": ["switch", "toggle", "form", "game"],
+      "files": [
+        {
+          "path": "registry/coinop/ui/coin-drop-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/coin-drop-toggle.tsx"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-press",
+      "type": "registry:hook",
+      "title": "usePress",
+      "description": "Press-down squash and a springy release for any element, pointer and keyboard. Optional Coin-Op sound; no movement under reduced motion.",
+      "categories": ["hook", "button", "feedback", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/hooks/use-press.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-press.ts"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-shake",
+      "type": "registry:hook",
+      "title": "useShake",
+      "description": "The error head-shake for a field or form, with a buzz. Dims instead of moving under reduced motion.",
+      "categories": ["hook", "form", "feedback", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/hooks/use-shake.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-shake.ts"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-pop",
+      "type": "registry:hook",
+      "title": "usePop",
+      "description": "A small pop when a value changes, for counters, badges and totals. Never pops on first render.",
+      "categories": ["hook", "feedback", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/hooks/use-pop.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-pop.ts"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:ui",
+      "title": "Count Up",
+      "description": "A number that rolls to its new value with tabular digits. Screen readers get only the final value.",
+      "categories": ["number", "feedback", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/ui/count-up.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/count-up.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "success-check",
+      "type": "registry:ui",
+      "title": "Success Check",
+      "description": "A check mark that draws itself and lands with a small settle and a chime.",
+      "categories": ["icon", "feedback", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/ui/success-check.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/success-check.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "reward-burst",
+      "type": "registry:ui",
+      "title": "Reward Burst",
+      "description": "A small burst of coins or confetti from the middle of its parent. Capped, hidden from screen readers, off under reduced motion.",
+      "categories": ["reward", "feedback", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/ui/reward-burst.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reward-burst.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "juicy-button",
+      "type": "registry:ui",
+      "title": "Juicy Button",
+      "description": "A shadcn Button that squashes on press, shows a spinner while a promise runs, then draws a check or shakes. Fixed width, live status.",
+      "categories": ["button", "form", "feedback", "game-feel"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/game-feel/ui/juicy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/juicy-button.tsx"
+        },
+        {
+          "path": "registry/game-feel/hooks/use-press.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-press.ts"
+        },
+        {
+          "path": "registry/game-feel/hooks/use-shake.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-shake.ts"
+        },
+        {
+          "path": "registry/game-feel/ui/success-check.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/success-check.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "checkout-form",
+      "type": "registry:block",
+      "title": "Checkout Form",
+      "description": "Example block: a plain shadcn checkout with game feel. Ticking seat stepper, rolling total, shake on a bad email, juicy pay button.",
+      "categories": ["block", "form", "game-feel"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input"],
+      "files": [
+        {
+          "path": "registry/game-feel/blocks/checkout-form.tsx",
+          "type": "registry:block",
+          "target": "components/checkout-form.tsx"
+        },
+        {
+          "path": "registry/game-feel/hooks/use-pop.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-pop.ts"
+        },
+        {
+          "path": "registry/game-feel/hooks/use-press.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-press.ts"
+        },
+        {
+          "path": "registry/game-feel/hooks/use-shake.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-shake.ts"
+        },
+        {
+          "path": "registry/game-feel/ui/count-up.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/count-up.tsx"
+        },
+        {
+          "path": "registry/game-feel/ui/juicy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/juicy-button.tsx"
+        },
+        {
+          "path": "registry/game-feel/ui/success-check.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/success-check.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "settings-toggles",
+      "type": "registry:block",
+      "title": "Settings Toggles",
+      "description": "Example block: a settings card where every switch is a Coin-Op coin-drop toggle, wired to the shared mute and sound pack.",
+      "categories": ["block", "settings", "game-feel"],
+      "files": [
+        {
+          "path": "registry/game-feel/blocks/settings-toggles.tsx",
+          "type": "registry:block",
+          "target": "components/settings-toggles.tsx"
+        },
+        {
+          "path": "registry/game-feel/hooks/use-pop.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-pop.ts"
+        },
+        {
+          "path": "registry/coinop/ui/coin-drop-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/coin-drop-toggle.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "Empty State",
+      "description": "Example block: an empty project list whose call to action is an insert-coin button, with one reward burst for the first project.",
+      "categories": ["block", "empty-state", "game-feel"],
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/game-feel/blocks/empty-state.tsx",
+          "type": "registry:block",
+          "target": "components/empty-state.tsx"
+        },
+        {
+          "path": "registry/coinop/ui/insert-coin-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/insert-coin-button.tsx"
+        },
+        {
+          "path": "registry/game-feel/ui/reward-burst.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reward-burst.tsx"
+        },
+        {
+          "path": "registry/game-feel/lib/game-feel.ts",
+          "type": "registry:lib",
+          "target": "lib/game-feel.ts"
+        },
+        {
+          "path": "registry/coinop/lib/coinop.ts",
+          "type": "registry:lib",
+          "target": "lib/coinop.ts"
+        }
+      ]
+    }
+  ]
+}

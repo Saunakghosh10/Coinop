@@ -1,0 +1,43 @@
+---
+title: The skill
+description: "What the game-feel agent skill tells your coding agent, and how to check its work."
+---
+
+The skill is a folder your agent reads: `SKILL.md` plus four references and three before/after examples. It is short on purpose (about 100 lines), so the agent reads all of it every time.
+
+| File                           | What it holds                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `SKILL.md`                     | The feedback ladder, six rules, the timing table, how to work, when not to add feel, the review checklist |
+| `references/timing.md`         | Curves, durations, scales and how often each kind of action is used                                       |
+| `references/parts.md`          | Every recipe and Coinop input with its install line and a one-line usage                                  |
+| `references/sound.md`          | When sound helps, which sound means what, the mute                                                        |
+| `references/reduced-motion.md` | What each effect becomes under reduced motion, and how to test it                                         |
+| `examples/*.md`                | Checkout form, settings card and empty state, before and after                                            |
+
+## The six rules
+
+1. **Fast first, then settle.** Reactions start within 100ms with a strong ease-out. Nothing a person starts runs past 300ms, except a reward.
+2. **One meaning, one motion.** Press is squash, error is shake, change is pop.
+3. **Small on frequent, big on rare.** Typing and shortcuts get no motion at all.
+4. **Never the only signal.** Motion and sound sit next to text and ARIA, never instead of them.
+5. **Sound is quiet, short and opt-out**, after a gesture, with one global mute.
+6. **Reduced motion keeps the beat, loses the movement.**
+
+## Timing
+
+| Beat                    | Duration  | Curve                   |
+| ----------------------- | --------- | ----------------------- |
+| Press down              | 80-120ms  | ease-out, scale 0.97    |
+| Release                 | 200-260ms | settle, small overshoot |
+| Pop on change           | 180-240ms | settle, peak 1.08-1.15  |
+| Error shake             | 280-340ms | ease-out, 6px decaying  |
+| Result lands            | 250-320ms | settle, from 0.96       |
+| Number roll             | 400-700ms | ease-out cubic          |
+| Reward burst            | 700-900ms | ease-out, 12 pieces     |
+| Reduced-motion stand-in | 120-200ms | opacity only            |
+
+## When the skill says no
+
+- Dense tools people use for hours get press only.
+- Deletes, failed payments and security warnings get a plain result, no reward or playful sound.
+- Nothing animates or plays on page load.

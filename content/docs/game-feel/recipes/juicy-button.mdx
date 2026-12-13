@@ -1,0 +1,50 @@
+---
+title: Juicy Button
+description: "A shadcn Button that squashes on press, shows a spinner while a promise runs, then draws a check or shakes."
+---
+
+<ComponentPreview name="juicy-button">
+  <LazyDemo name="JuicyButtonDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/juicy-button.json
+```
+
+## Usage
+
+```tsx
+import { JuicyButton } from "@/components/ui/juicy-button";
+
+export function SaveButton() {
+  return (
+    <JuicyButton onPress={() => fetch("/api/save", { method: "POST" })}>
+      Save changes
+    </JuicyButton>
+  );
+}
+```
+
+## How it behaves
+
+- Return a promise from `onPress` to get the pending state. It resolves to success and rejects to error. Return nothing for a plain press.
+- Every label sits in the same grid cell, so the button keeps its width as the label changes.
+- A polite live region reads out "Working", "Done" and "Something went wrong".
+- Success and error stay for `resetAfter` ms (1400 by default), then the button resets.
+
+## Props
+
+| Prop           | Type                           | Default                     |
+| -------------- | ------------------------------ | --------------------------- |
+| `onPress`      | `(event) => unknown`           |                             |
+| `pendingLabel` | `ReactNode`                    | `"Working"`                 |
+| `successLabel` | `ReactNode`                    | `"Done"`                    |
+| `errorLabel`   | `ReactNode`                    | `"Try again"`               |
+| `resetAfter`   | `number`                       | `1400`                      |
+| `sounds`       | `{ press?, success?, error? }` | `padPress`, `chime`, `deny` |
+
+Every other prop goes to the shadcn `Button`.

@@ -1,0 +1,51 @@
+---
+title: Sound Packs
+description: Switch every coinop input between seven synthesised sound packs, from arcade to glass.
+---
+
+<ComponentPreview src="components/demos/sound-packs-demo.tsx">
+  <LazyDemo name="SoundPacksDemo" />
+</ComponentPreview>
+
+Every coinop input plays through one shared sound engine, `lib/coinop.ts`. A sound pack is a single setting on that engine. It changes the waveform, pitch, length, level, tone filter and room of every sound at once, so the inputs keep their own sounds but share one voice. Sounds are still synthesised in the browser. There are no audio files.
+
+## Usage
+
+```tsx
+import { setSoundPack, useSoundPack } from "@/lib/coinop";
+
+// Anywhere, once:
+setSoundPack("retro");
+
+// Or build a picker:
+export function PackPicker() {
+  const [pack, setPack] = useSoundPack();
+  return (
+    <select
+      value={pack}
+      onChange={(e) => setPack(e.target.value as typeof pack)}
+    >
+      <option value="arcade">Arcade</option>
+      <option value="retro">Retro</option>
+    </select>
+  );
+}
+```
+
+The choice is saved in the browser, and other tabs follow it. Muting still wins: `setMuted(true)` silences every pack.
+
+## The packs
+
+| Pack         | What it sounds like                                      |
+| ------------ | -------------------------------------------------------- |
+| `arcade`     | The default. Each sound as it was designed.              |
+| `retro`      | Square waves through a dull filter, like an old cabinet. |
+| `soft`       | Low sine tones with a longer tail and more room.         |
+| `glass`      | High, ringing sine tones with a large room.              |
+| `crisp`      | Short triangle clicks with little room.                  |
+| `industrial` | Low sawtooth with a resonant filter.                     |
+| `minimal`    | Quiet, short sine tones.                                 |
+
+## Where it comes from
+
+The pack settings are adapted from the instruments in [sensory-ui](https://github.com/shadcn-labs/sensory-ui) (MIT, Copyright (c) 2026 Satyam Vyas), which builds every interface sound from one instrument description. coinop applies the instrument as a filter on its own sounds instead of generating new ones.

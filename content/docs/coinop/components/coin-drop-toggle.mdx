@@ -1,0 +1,72 @@
+---
+title: Coin Drop Toggle
+description: An on/off switch flipped by a falling coin. The coin lands on the raised end of a lever and tips it over.
+---
+
+<ComponentPreview name="coin-drop-toggle">
+  <LazyDemo name="CoinDropToggleDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/coin-drop-toggle), with sound.
+
+## Usage
+
+```tsx
+import { CoinDropToggle } from "@/components/ui/coin-drop-toggle";
+
+export function SoundSetting() {
+  return (
+    <div className="flex items-center gap-3">
+      <CoinDropToggle id="sound" name="sound" defaultChecked />
+      <label htmlFor="sound">Game sound</label>
+    </div>
+  );
+}
+```
+
+## How it behaves
+
+- A rocker lever sits under two coin chutes. Pressing the switch drops a coin from the chute above the raised end, and the coin tips the lever over.
+- The lamp in the corner lights while the switch is on.
+- With a `name`, a hidden input posts `value` with the form while the switch is on, and posts nothing while it is off, the way a checkbox does.
+- A change that does not come from a press, such as a new controlled `checked`, moves the lever with no coin and no sound.
+- The first render plays nothing, so a page that loads with the switch on stays quiet.
+
+## Keyboard
+
+| Key     | Action                      |
+| ------- | --------------------------- |
+| `Tab`   | Moves focus to the switch.  |
+| `Space` | Turns the switch on or off. |
+| `Enter` | Turns the switch on or off. |
+
+## Accessibility
+
+- Underneath is one real `<button role="switch">` with `aria-checked`. Name it with `aria-label`, `aria-labelledby`, or an `id` and a `<label htmlFor>`.
+- A polite live region reads out `onLabel` or `offLabel` after each press.
+- The lever, coins and lamp are hidden from screen readers.
+- The lever angle and the lamp both show the state, so it never depends on colour alone.
+- The switch is 96 by 48px, above the 44px touch target.
+
+## Reduced motion
+
+With reduced motion switched on no coin falls and the lever does not swing or overshoot. It jumps to its new side with a short opacity fade, and the switch does not shrink when pressed.
+
+## Props
+
+| Prop               | Type                         | Default | What it does                                      |
+| ------------------ | ---------------------------- | ------- | ------------------------------------------------- |
+| `checked`          | `boolean`                    |         | Controlled state.                                 |
+| `defaultChecked`   | `boolean`                    | `false` | Initial state when uncontrolled.                  |
+| `onCheckedChange`  | `(checked: boolean) => void` |         | Called with the new state on every press.         |
+| `disabled`         | `boolean`                    | `false` | Disables the switch.                              |
+| `muted`            | `boolean`                    | `false` | Silences this input only.                         |
+| `name`             | `string`                     |         | Posts `value` with a form while on.               |
+| `value`            | `string`                     | `"on"`  | The value posted while on.                        |
+| `id`               | `string`                     |         | Goes on the switch, so a `<label htmlFor>` works. |
+| `aria-label`       | `string`                     |         | Accessible name of the switch.                    |
+| `aria-labelledby`  | `string`                     |         | Names the switch from another element.            |
+| `aria-describedby` | `string`                     |         | Describes the switch from another element.        |
+| `onLabel`          | `string`                     | `"On"`  | Announced when the switch turns on.               |
+| `offLabel`         | `string`                     | `"Off"` | Announced when the switch turns off.              |
+| `className`        | `string`                     |         | Classes on the wrapper.                           |

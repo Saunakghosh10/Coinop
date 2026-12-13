@@ -1,0 +1,59 @@
+---
+title: Ticket Progress
+description: Step progress as prize tickets. Every finished step feeds a ticket out of the machine.
+---
+
+<ComponentPreview name="ticket-progress">
+  <LazyDemo name="TicketProgressDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/ticket-progress), with sound.
+
+## Usage
+
+```tsx
+import { TicketProgress } from "@/components/ui/ticket-progress";
+
+export function Onboarding({ done }: { done: number }) {
+  return <TicketProgress aria-label="Onboarding" value={done} max={4} />;
+}
+```
+
+## How it behaves
+
+- Each completed step feeds one numbered ticket out of the slot. Several at once come out one after another.
+- Empty steps show as dashed outlines, so the length of the strip shows how far there is to go.
+- The counter on the machine shows the number of tickets.
+- When the last ticket comes out, a short prize sound plays.
+- Going back a step takes its ticket away without a sound.
+- The first render feeds nothing, so a page that loads half done stays quiet.
+
+## Keyboard
+
+| Key | Action                                                        |
+| --- | ------------------------------------------------------------- |
+| —   | Not focusable. It shows progress; the steps own the keyboard. |
+
+## Accessibility
+
+- Underneath is a real `<progress>` element with role `progressbar`, named by `aria-label` or `aria-labelledby`.
+- `aria-valuetext` reads "2 of 4 steps done". Change it with `getValueText`.
+- A polite live region reads out every change.
+- The tickets and counter are hidden from screen readers, since the progress bar says the same.
+
+## Reduced motion
+
+With reduced motion switched on the tickets do not slide. Each one fades in where it belongs.
+
+## Props
+
+| Prop              | Type                                     | Default               | What it does                                 |
+| ----------------- | ---------------------------------------- | --------------------- | -------------------------------------------- |
+| `value`           | `number`                                 |                       | Completed steps, from 0 to `max`.            |
+| `max`             | `number`                                 | `5`                   | Total number of steps.                       |
+| `getValueText`    | `(value: number, max: number) => string` | `"2 of 5 steps done"` | Text read out and shown for the value.       |
+| `muted`           | `boolean`                                | `false`               | Silences this input only.                    |
+| `id`              | `string`                                 |                       | Goes on the native progress element.         |
+| `aria-label`      | `string`                                 | `"Progress"`          | Accessible name of the progress bar.         |
+| `aria-labelledby` | `string`                                 |                       | Names the progress bar from another element. |
+| `className`       | `string`                                 |                       | Classes on the wrapper.                      |

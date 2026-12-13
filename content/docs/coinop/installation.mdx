@@ -1,0 +1,60 @@
+---
+title: Installation
+description: Add a coinop input to a project that already uses shadcn/ui.
+---
+
+## Before you start
+
+You need a React project set up with [shadcn/ui](https://ui.shadcn.com/docs/installation) and Tailwind CSS 4.
+
+## Add an input
+
+Run the shadcn CLI with the address of the input you want. Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/slingshot-submit.json
+npx shadcn@latest add http://localhost:3000/r/slot-otp.json
+npx shadcn@latest add http://localhost:3000/r/claw-select.json
+npx shadcn@latest add http://localhost:3000/r/plunger-range.json
+npx shadcn@latest add http://localhost:3000/r/scratch-password.json
+npx shadcn@latest add http://localhost:3000/r/safe-dial.json
+```
+
+Each command adds two files:
+
+- `components/ui/<name>.tsx`, the input.
+- `lib/coinop.ts`, the shared sound module. It is the same file for every input, so it is added once.
+
+## Use it
+
+```tsx
+import { SlotOtp } from "@/components/ui/slot-otp";
+
+export function VerifyCode() {
+  return <SlotOtp name="code" onComplete={(code) => console.log(code)} />;
+}
+```
+
+## Sound
+
+Browsers only allow sound after the person has clicked, tapped or pressed a key on the page. The inputs handle this for you: the first sound plays on the first interaction.
+
+To add a mute button to your app:
+
+```tsx
+"use client";
+
+import { useSoundMuted } from "@/lib/coinop";
+
+export function MuteButton() {
+  const [muted, setMuted] = useSoundMuted();
+
+  return (
+    <button type="button" onClick={() => setMuted(!muted)}>
+      {muted ? "Sound off" : "Sound on"}
+    </button>
+  );
+}
+```
+
+To change how every input sounds, pick a [sound pack](/docs/coinop/sound-packs).

@@ -1,0 +1,42 @@
+---
+title: usePress
+description: "Press-down squash and a springy release for any element, from the pointer and the keyboard."
+---
+
+<ComponentPreview name="use-press">
+  <LazyDemo name="UsePressDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/use-press.json
+```
+
+## Usage
+
+```tsx
+import { usePress } from "@/hooks/use-press";
+
+export function AddButton() {
+  const press = usePress<HTMLButtonElement>({ sound: "padPress" });
+  return <button ref={press}>Add to cart</button>;
+}
+```
+
+## How it behaves
+
+- Squashes to `scale` (0.97, clamped to 0.95-0.98) in 100ms, and springs back in 240ms when released.
+- Space and Enter get the same press as a click. Key repeat does not press again.
+- A second press during the release retargets instead of restarting.
+- Under reduced motion nothing moves; the sound still plays.
+
+## Props
+
+| Option     | Type        | Default |
+| ---------- | ----------- | ------- |
+| `sound`    | `SoundName` | none    |
+| `scale`    | `number`    | `0.97`  |
+| `disabled` | `boolean`   | `false` |

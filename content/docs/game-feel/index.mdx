@@ -1,0 +1,33 @@
+---
+title: Introduction
+description: "An agent skill and a set of shadcn recipes that make web UI respond the way a game does - fast, physical and finished."
+---
+
+<LazyDemo name="BeforeAfterDemo" />
+
+Game feel is the sense that the interface heard you, did something, and finished. Games get it from tiny, fast reactions on every action. Most web forms have none.
+
+This library has two halves:
+
+- **An agent skill** that teaches Claude Code, Cursor and other coding agents when and how to add those reactions, with a timing table, six rules and a review checklist. Ask your agent to "add game feel" and it knows what to do and what to leave alone.
+- **A shadcn registry of recipes** the skill installs instead of writing motion code by hand: press, shake, pop, rolling numbers, a drawn check, a reward burst and a button that does all of them.
+
+Both reuse the [Coinop](/docs/coinop) sound engine, so every reaction can make a short synthesised sound, and one mute silences them all.
+
+## The feedback ladder
+
+Every action has up to four beats. Add them in order and stop as soon as the action feels finished.
+
+1. **Hover**: colour, only on pointer devices. Often skip it.
+2. **Press**: the element squashes to 0.97 in about 100ms. The beat that matters most.
+3. **Result**: what happened. A value pops, a number rolls, a check draws, a field shakes.
+4. **Reward**: rare and earned. A burst, a payout sound. One per flow at most.
+
+## What every recipe does
+
+- **Reacts within 100ms** and finishes inside 300ms, except a reward.
+- **Moves only `transform` and `opacity`**, and retargets on a second press instead of restarting.
+- **Works from the keyboard**: Space and Enter get the same press as a click.
+- **Is never the only signal**: shakes come with error text, results with a live-region message.
+- **Keeps the beat under reduced motion**: movement is removed and a short fade stands in.
+- **Never plays on load.** Feel answers an action; it never starts by itself.

@@ -1,0 +1,60 @@
+---
+title: Slot OTP
+description: A one-time-code input drawn as a slot machine. Reels spin to each digit you type.
+---
+
+<ComponentPreview name="slot-otp">
+  <LazyDemo name="SlotOtpDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/slot-otp), with sound.
+
+## Usage
+
+```tsx
+import { useState } from "react";
+
+import { SlotOtp } from "@/components/ui/slot-otp";
+import type { SlotOtpStatus } from "@/components/ui/slot-otp";
+
+export function VerifyCode() {
+  const [status, setStatus] = useState<SlotOtpStatus>("idle");
+
+  return (
+    <SlotOtp
+      name="code"
+      status={status}
+      onValueChange={() => setStatus("idle")}
+      onComplete={async (code) => {
+        setStatus((await verify(code)) ? "success" : "error");
+      }}
+    />
+  );
+}
+```
+
+## How it behaves
+
+- It is one real `<input>` with `inputMode="numeric"` and `autoComplete="one-time-code"`, so typing, paste, autofill and form submission work as usual.
+- Each digit spins its reel the short way round, ticks past symbols and clunks into place.
+- Drag a reel up or down, or press the arrow keys, to step a digit.
+- Pull the **lever** to spin every reel. They land on the digits you typed, then the code is checked. If digits are missing, a note says how many.
+- **Backspace** deletes the last digit and **Esc** clears the code.
+- Set `status` to `"success"` for the payout or `"error"` for the shake once you have checked the code.
+- With **reduced motion** switched on the digits cross-fade instead of spinning.
+
+## Props
+
+Any other `<input>` prop is passed through.
+
+| Prop            | Type                             | Default                               | What it does                                                                             |
+| --------------- | -------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `length`        | `number`                         | `4`                                   | Number of reels.                                                                         |
+| `value`         | `string`                         |                                       | Controlled value, digits only.                                                           |
+| `defaultValue`  | `string`                         |                                       | Initial value when uncontrolled.                                                         |
+| `onValueChange` | `(value: string) => void`        |                                       | Called on every change.                                                                  |
+| `onComplete`    | `(value: string) => void`        |                                       | Called when every reel holds a digit, and again on each lever pull with a complete code. |
+| `status`        | `"idle" \| "success" \| "error"` | `"idle"`                              | Result of your check.                                                                    |
+| `muted`         | `boolean`                        | `false`                               | Silences this input only.                                                                |
+| `hideLever`     | `boolean`                        | `false`                               | Hides the lever.                                                                         |
+| `leverLabel`    | `string`                         | `"Spin the reels and check the code"` | Accessible name of the lever.                                                            |

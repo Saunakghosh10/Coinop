@@ -1,0 +1,73 @@
+---
+title: Skee-Ball Rating
+description: A 1 to 5 rating you give by rolling a ball up a skee-ball lane into a numbered ring.
+---
+
+<ComponentPreview name="skee-ball-rating">
+  <LazyDemo name="SkeeBallRatingDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/skee-ball-rating), with sound.
+
+## Usage
+
+```tsx
+import { SkeeBallRating } from "@/components/ui/skee-ball-rating";
+
+export function VisitFeedback() {
+  return (
+    <form action="/feedback">
+      <p id="visit-rating">How was your visit?</p>
+      <SkeeBallRating aria-labelledby="visit-rating" name="rating" required />
+      <button type="submit">Send</button>
+    </form>
+  );
+}
+```
+
+## How it behaves
+
+- Tap a ring and the ball rolls up the lane, hops off the ramp and drops into it. A new ball comes back to the bottom of the lane.
+- Or flick the ball up the lane. Where you let go across the lane decides the ring: far left is 1, far right is 5.
+- The rings are a real radio group, one native radio per ring, so `name`, `required`, labels and form posts work as usual.
+- `value` is a number, or `null` before anything is picked. Use `max` for 3 to 7 rings.
+- Set `status` to `"success"` or `"error"` after you check the answer, for example when a required rating is missing.
+
+## Keyboard
+
+| Key                          | What it does                                        |
+| ---------------------------- | --------------------------------------------------- |
+| <kbd>Tab</kbd>               | Moves focus to the picked ring, or the first one.   |
+| <kbd>←</kbd> <kbd>→</kbd>    | Picks the previous or next ring and rolls the ball. |
+| <kbd>↑</kbd> <kbd>↓</kbd>    | The same as left and right.                         |
+| <kbd>1</kbd> to <kbd>5</kbd> | Picks that ring straight away.                      |
+
+## Accessibility
+
+- The rings sit in an element with `role="radiogroup"`, named by `aria-label` (default `"Rating"`) or `aria-labelledby`.
+- Each ring's radio is named `"4 out of 5"` and so on. Change it with `getRingLabel`.
+- After the ball lands, a polite live region says the result, for example "Rated 4 out of 5".
+- The lane and ball are hidden from assistive technology. Everything the ball does can be done from the radios.
+- Each ring is at least 44 by 44 pixels.
+
+## Reduced motion
+
+With **reduced motion** switched on the ball does not roll. It fades into the ring you pick.
+
+## Props
+
+| Prop              | Type                                     | Default        | What it does                                    |
+| ----------------- | ---------------------------------------- | -------------- | ----------------------------------------------- |
+| `max`             | `number`                                 | `5`            | Number of rings, 3 to 7.                        |
+| `value`           | `number \| null`                         |                | Controlled value.                               |
+| `defaultValue`    | `number \| null`                         | `null`         | Initial value when uncontrolled.                |
+| `onValueChange`   | `(value: number) => void`                |                | Called when a ring is picked.                   |
+| `status`          | `"idle" \| "success" \| "error"`         | `"idle"`       | The result after you check the answer.          |
+| `disabled`        | `boolean`                                | `false`        | Disables the control.                           |
+| `required`        | `boolean`                                | `false`        | A ring must be picked before the form posts.    |
+| `muted`           | `boolean`                                | `false`        | Silences this input only.                       |
+| `name`            | `string`                                 |                | Posts the rating with a form.                   |
+| `id`              | `string`                                 |                | Goes on the first radio, for `<label htmlFor>`. |
+| `aria-label`      | `string`                                 | `"Rating"`     | Accessible name of the group.                   |
+| `aria-labelledby` | `string`                                 |                | Names the group from another element.           |
+| `getRingLabel`    | `(value: number, max: number) => string` | `"4 out of 5"` | Accessible name of each ring.                   |

@@ -1,0 +1,63 @@
+---
+title: Safe Dial
+description: A PIN entered on a safe's combination dial. Turn a digit under the marker and press Set.
+---
+
+<ComponentPreview name="safe-dial">
+  <LazyDemo name="SafeDialDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/safe-dial), with sound.
+
+## Usage
+
+```tsx
+import { SafeDial } from "@/components/ui/safe-dial";
+
+export function UnlockVault() {
+  return (
+    <>
+      <label htmlFor="vault-pin">PIN</label>
+      <SafeDial
+        id="vault-pin"
+        name="pin"
+        mask
+        onComplete={(pin) => check(pin)}
+      />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- Drag the dial round, and it clicks on every digit it passes. Let go and it settles on the nearest digit. Click a number on the dial to turn it straight to the marker.
+- Press **Set** in the middle of the dial to drop the digit under the brass marker into the next slot.
+- The dial is a real slider. The arrow keys turn it one digit at a time, Home and End go to 0 and 9, **Enter** or **Space** sets the digit, and **Backspace** removes the last one. Pressing a digit key turns the dial to it and sets it.
+- The slots are one real text input, so you can also type, paste or autofill the PIN. Each typed digit still turns the dial.
+- When every slot is full, `onComplete` runs. Check the PIN there and set `status` to `"success"` or `"error"`.
+- Pass `mask` to show set digits as dots. The input then becomes a password field.
+- With **reduced motion** switched on the dial jumps to each digit instead of turning.
+
+## Props
+
+| Prop            | Type                             | Default       | What it does                                   |
+| --------------- | -------------------------------- | ------------- | ---------------------------------------------- |
+| `length`        | `number`                         | `4`           | Number of digits.                              |
+| `value`         | `string`                         |               | Controlled value.                              |
+| `defaultValue`  | `string`                         | `""`          | Initial value when uncontrolled.               |
+| `onValueChange` | `(value: string) => void`        |               | Called on every change.                        |
+| `onComplete`    | `(value: string) => void`        |               | Called when every slot holds a digit.          |
+| `status`        | `"idle" \| "success" \| "error"` | `"idle"`      | The result after you check the PIN.            |
+| `mask`          | `boolean`                        | `false`       | Shows set digits as dots.                      |
+| `disabled`      | `boolean`                        | `false`       | Disables the control.                          |
+| `muted`         | `boolean`                        | `false`       | Silences this input only.                      |
+| `name`          | `string`                         |               | Posts the value with a form.                   |
+| `id`            | `string`                         |               | Goes on the text input, for `<label htmlFor>`. |
+| `aria-label`    | `string`                         | `"PIN"`       | Accessible name of the text input.             |
+| `dialLabel`     | `string`                         | `"Dial"`      | Accessible name of the dial.                   |
+| `setLabel`      | `string`                         | `"Set digit"` | Accessible name of the Set button.             |
+
+## Where it comes from
+
+The idea of a PIN entered on a turning dial comes from the Thermal Dial in [pin-ui](https://github.com/shadcn-labs/pin-ui). pin-ui has no licence file, so only the idea is borrowed. This component is written from scratch.

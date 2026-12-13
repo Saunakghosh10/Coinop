@@ -1,0 +1,87 @@
+---
+title: Joystick Pad
+description: A 2D value, like a focal point, steered with an arcade joystick. Two real sliders underneath.
+---
+
+<ComponentPreview name="joystick-pad">
+  <LazyDemo name="JoystickPadDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/joystick-pad), with sound.
+
+## Usage
+
+```tsx
+import { JoystickPad } from "@/components/ui/joystick-pad";
+
+export function CoverFocus() {
+  const [focus, setFocus] = React.useState({ x: 50, y: 50 });
+  return (
+    <>
+      <JoystickPad
+        aria-label="Focal point"
+        name="focus"
+        value={focus}
+        onValueChange={setFocus}
+      />
+      <img
+        src="/cover.jpg"
+        style={{ objectPosition: `${focus.x}% ${focus.y}%` }}
+      />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- Push the stick and the point drifts that way. The further you push, the faster it goes. Let go and the stick springs back to the centre.
+- Press or drag on the field to put the point straight there.
+- The value is `{ x, y }`, from `min` to `max` on both axes. `y` grows downwards, as in CSS, so `{ x: 50, y: 50 }` is the centre of a percentage range.
+- It ticks every 5% of travel and thuds when the point reaches a wall.
+- Underneath are two real `<input type="range">` sliders. Pass `name` and the form posts `<name>-x` and `<name>-y`.
+- `onValueChange` runs on every move. `onValueCommit` runs when a drag, a stick push or a key press ends.
+
+## Keyboard
+
+**Tab** reaches the X slider, then the Y slider. On either one:
+
+| Key                   | What it does                                 |
+| --------------------- | -------------------------------------------- |
+| Arrow keys            | Move the point one `step` in that direction. |
+| `Shift` + arrow keys  | Move it ten steps.                           |
+| `Home` / `End`        | Move the focused axis to `min` or `max`.     |
+| `PageUp` / `PageDown` | Move the focused axis by a larger amount.    |
+
+The stick leans the way you press, and the crosshair line of the focused axis lights up.
+
+## Accessibility
+
+- The control is a `group` named by `aria-label` or `aria-labelledby`. Each slider has its own name (`xLabel`, `yLabel`) and a value text such as "X 40".
+- Arrow keys move the point in 2D from either slider. When a key moves the other axis, a polite live region reads both values, since the focused slider only announces its own.
+- The live region also reads the point when a drag or stick push ends.
+- The field and the stick are pointer shortcuts and are hidden from screen readers. Everything they do, the sliders do too.
+
+## Reduced motion
+
+With **reduced motion** switched on, the stick returns to the centre at once instead of springing back. The point only moves while you steer it.
+
+## Props
+
+| Prop            | Type                        | Default      | What it does                                 |
+| --------------- | --------------------------- | ------------ | -------------------------------------------- |
+| `min`           | `number`                    | `0`          | Lowest value on both axes.                   |
+| `max`           | `number`                    | `100`        | Highest value on both axes.                  |
+| `step`          | `number`                    | `1`          | Both axes snap to this.                      |
+| `value`         | `{ x: number; y: number }`  |              | Controlled value.                            |
+| `defaultValue`  | `{ x: number; y: number }`  | the centre   | Initial value when uncontrolled.             |
+| `onValueChange` | `(value: { x; y }) => void` |              | Called on every move.                        |
+| `onValueCommit` | `(value: { x; y }) => void` |              | Called when a drag, push or key press ends.  |
+| `disabled`      | `boolean`                   | `false`      | Disables the control.                        |
+| `invalid`       | `boolean`                   | `false`      | Marks the value as wrong.                    |
+| `muted`         | `boolean`                   | `false`      | Silences this input only.                    |
+| `name`          | `string`                    |              | Posts `<name>-x` and `<name>-y` with a form. |
+| `id`            | `string`                    |              | Goes on the X slider, for `<label htmlFor>`. |
+| `aria-label`    | `string`                    | `"Position"` | Accessible name of the whole control.        |
+| `xLabel`        | `string`                    | `"X"`        | Accessible name of the X slider.             |
+| `yLabel`        | `string`                    | `"Y"`        | Accessible name of the Y slider.             |

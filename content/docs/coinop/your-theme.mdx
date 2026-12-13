@@ -1,0 +1,17 @@
+---
+title: Your Theme
+description: Paste your shadcn globals.css and see every coinop input in your colours.
+---
+
+<LazyDemo name="ThemePasteDemo" />
+
+Every coinop input is built from the shadcn tokens: `--primary`, `--muted`, `--border`, `--radius` and the rest. So in your project the inputs take your theme with no extra setup. To see that before you install anything, paste the `:root` and `.dark` blocks from your `globals.css` above.
+
+- Every input preview on this site switches to your tokens, including the docs pages and the home page form. Your theme stays saved in this browser until you press **Reset**.
+- Values work in any format shadcn has used: `oklch(…)`, `hsl(…)`, hex, or bare HSL like `222 47% 11%`.
+- Only the previews change. The site around them keeps its own colours.
+- The theme is read in your browser and never uploaded.
+
+## Where the idea comes from
+
+[inspectcn](https://github.com/shadcn-labs/inspectcn) (MIT, Shadcn Labs) reads the shadcn tokens from any page. The token list and the way bare HSL and OKLCH values are wrapped come from its `theme-tokens.ts`.

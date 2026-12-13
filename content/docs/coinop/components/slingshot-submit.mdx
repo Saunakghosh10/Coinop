@@ -1,0 +1,58 @@
+---
+title: Slingshot Submit
+description: A submit button you fire at a target. Drag the pellet back and let go.
+---
+
+<ComponentPreview name="slingshot-submit">
+  <LazyDemo name="SlingshotSubmitDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/slingshot-submit), with sound.
+
+## Usage
+
+```tsx
+import { SlingshotSubmit } from "@/components/ui/slingshot-submit";
+
+export function ContactForm() {
+  return (
+    <form action="/api/contact">
+      <SlingshotSubmit label="Send message" />
+    </form>
+  );
+}
+```
+
+Without `onSubmit`, a hit calls `requestSubmit()` on the surrounding form. Pass `onSubmit` to run your own code. If it returns a promise the button shows a pending state, and a rejected promise knocks the pellet back out and shows the error.
+
+```tsx
+<SlingshotSubmit
+  label="Send message"
+  onSubmit={async () => {
+    await sendMessage(values);
+  }}
+/>
+```
+
+## How it behaves
+
+- **Drag** the pellet back and release. The dots show the path, and turn green when it will hit.
+- **Escape** during a pull lets go without firing.
+- **Click, Enter or Space** takes an assisted shot that always lands, so nobody has to aim to send a form.
+- A **miss** bounces, fades and reloads. Nothing is submitted.
+- With **reduced motion** switched on there is no flight: the pellet appears on the target and the form submits.
+- It renders one real `<button type="submit">`, named by `label`. Results are announced through a live region.
+
+## Props
+
+| Prop           | Type            | Default                                  | What it does                                                  |
+| -------------- | --------------- | ---------------------------------------- | ------------------------------------------------------------- |
+| `label`        | `string`        | `"Send"`                                 | Visible label and accessible name.                            |
+| `onSubmit`     | `() => unknown` |                                          | Runs on a hit. May return a promise.                          |
+| `resetAfter`   | `number`        | `1800`                                   | Milliseconds before it reloads after a success. `0` keeps it. |
+| `disabled`     | `boolean`       | `false`                                  | Disables the button.                                          |
+| `muted`        | `boolean`       | `false`                                  | Silences this input only.                                     |
+| `hint`         | `string`        | `"Pull back and let go"`                 | Text shown while idle.                                        |
+| `pendingLabel` | `string`        | `"Sending"`                              | Text shown while the promise is pending.                      |
+| `successLabel` | `string`        | `"Sent"`                                 | Text shown after a success.                                   |
+| `errorLabel`   | `string`        | `"That did not go through. Pull again."` | Text shown after a failure.                                   |

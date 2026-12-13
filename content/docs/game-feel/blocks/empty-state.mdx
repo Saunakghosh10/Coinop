@@ -1,0 +1,22 @@
+---
+title: Empty State
+description: "An empty project list whose call to action is an insert-coin button, with one reward burst."
+---
+
+<ComponentPreview name="empty-state">
+  <LazyDemo name="EmptyStateDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/empty-state.json
+```
+
+## What it shows
+
+- The button is a Coinop insert-coin button: the coin drops, rattles while the project is created, and pays out.
+- The first project is a real win, so it gets the one reward burst on the screen.
+- The new row replaces the empty state after the payout plays.

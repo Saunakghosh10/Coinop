@@ -1,0 +1,82 @@
+---
+title: Roulette Date Picker
+description: A date input played on a roulette wheel. Spin the wheel and the ball lands on the day. Month and year steppers move the wheel.
+---
+
+<ComponentPreview name="roulette-date-picker">
+  <LazyDemo name="RouletteDatePickerDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/roulette-date-picker), with sound.
+
+## Usage
+
+```tsx
+import { RouletteDatePicker } from "@/components/ui/roulette-date-picker";
+
+export function VisitDate() {
+  return (
+    <>
+      <label htmlFor="visit">Visit date</label>
+      <RouletteDatePicker id="visit" name="visit" min="2026-01-01" />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- The wheel has one pocket per day of the shown month. Tap a number and the wheel spins, then the ball drops into that day under the brass marker.
+- Drag the wheel to turn it. When you let go, the day under the marker is picked and the ball rolls into it.
+- The month and year buttons below the wheel change the month shown. They don't change the value.
+- Above the wheel is a real text input. Type a date as digits and the dashes are added for you. Paste and autofill work too. A full, valid date spins the wheel to it.
+- Days outside `min` and `max` are dimmed. Picking one buzzes and nothing changes.
+- `onLand` fires when the ball comes to rest. Check the date there and set `status` to `"success"` or `"error"`.
+
+## Keyboard
+
+Focus the wheel, then:
+
+| Key                             | What it does                                |
+| ------------------------------- | ------------------------------------------- |
+| `ArrowRight` / `ArrowUp`        | Next day.                                   |
+| `ArrowLeft` / `ArrowDown`       | Previous day.                               |
+| `PageUp` / `PageDown`           | Same day, previous or next month.           |
+| `Shift` + `PageUp` / `PageDown` | Same day, previous or next year.            |
+| `Home` / `End`                  | First or last day of the shown month.       |
+| `Enter` / `Space`               | Spin the wheel and land on the focused day. |
+
+The text input takes digits as usual, and the month and year buttons work with `Enter` and `Space`.
+
+## Accessibility
+
+- The value lives in a native text input, so screen readers read its name and value, and forms post it.
+- The wheel is a `slider`. Its value is the day of the month, and its value text is the full date ("Saturday, June 13, 2026").
+- The month and year buttons are named ("Previous month", "Next year").
+- A polite live region reads the picked date when the ball lands, the new month when you change it, and says when a typed date is not real or out of range.
+
+## Reduced motion
+
+With **reduced motion** switched on, the wheel and ball don't spin or roll. They jump to the new day with a short fade, and the card doesn't shake on error.
+
+## Props
+
+| Prop              | Type                                 | Default       | What it does                                    |
+| ----------------- | ------------------------------------ | ------------- | ----------------------------------------------- |
+| `value`           | `string`                             |               | Controlled value, `YYYY-MM-DD` or `""`.         |
+| `defaultValue`    | `string`                             | `""`          | Initial value when uncontrolled.                |
+| `onValueChange`   | `(value: string) => void`            |               | Called on every change.                         |
+| `onLand`          | `(value: string) => void`            |               | Called when the ball comes to rest on the day.  |
+| `min`             | `string`                             |               | Earliest date allowed (`YYYY-MM-DD`).           |
+| `max`             | `string`                             |               | Latest date allowed (`YYYY-MM-DD`).             |
+| `defaultMonth`    | `string`                             | this month    | Month shown when there is no value (`YYYY-MM`). |
+| `locale`          | `string`                             | `"en-US"`     | Locale for month and weekday names.             |
+| `status`          | `"idle"` \| `"success"` \| `"error"` | `"idle"`      | The result after you check the date.            |
+| `disabled`        | `boolean`                            | `false`       | Disables the control.                           |
+| `required`        | `boolean`                            |               | Marks the input as required.                    |
+| `muted`           | `boolean`                            | `false`       | Silences this input only.                       |
+| `name`            | `string`                             |               | Posts the value with a form.                    |
+| `id`              | `string`                             |               | Goes on the text input, for `<label htmlFor>`.  |
+| `aria-label`      | `string`                             | `"Date"`      | Accessible name of the text input.              |
+| `aria-labelledby` | `string`                             |               | Id of the element that names the input.         |
+| `wheelLabel`      | `string`                             | `"Day wheel"` | Accessible name of the wheel.                   |

@@ -1,0 +1,75 @@
+---
+title: D-pad Stepper
+description: A number input played on an arcade D-pad. Up and down step by one, left and right by ten, on a seven-segment readout.
+---
+
+<ComponentPreview name="dpad-stepper">
+  <LazyDemo name="DpadStepperDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/dpad-stepper), with sound.
+
+## Usage
+
+```tsx
+import { DpadStepper } from "@/components/ui/dpad-stepper";
+
+export function TicketCount() {
+  return (
+    <>
+      <label htmlFor="tickets">Tickets</label>
+      <DpadStepper id="tickets" name="tickets" min={1} max={20} />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- Press up or down to change the value by `step`, and left or right to change it by `bigStep`. Hold a direction and it repeats.
+- At `min` or `max` the pad buzzes and the arrow you pressed turns red. The value stays put.
+- The readout is a real `<input type="number">`. Click it and type a number, then press **Enter** or leave the field. Out-of-range numbers are clamped and snapped to `step`. **Escape** drops what you typed.
+- Pass `name` to post the value with a form, and `invalid` to mark it wrong after validation.
+
+## Keyboard
+
+Focus the readout, then:
+
+| Key                          | What it does             |
+| ---------------------------- | ------------------------ |
+| `ArrowUp` / `ArrowDown`      | Plus or minus `step`.    |
+| `ArrowRight` / `ArrowLeft`   | Plus or minus `bigStep`. |
+| `PageUp` / `PageDown`        | Plus or minus `bigStep`. |
+| `Shift` + `ArrowUp` / `Down` | Plus or minus `bigStep`. |
+| `Home` / `End`               | Jump to `min` or `max`.  |
+| `0`–`9`, `.`, `-`            | Type a value.            |
+| `Enter`                      | Confirm the typed value. |
+| `Escape`                     | Drop the typed value.    |
+
+## Accessibility
+
+- The readout is a native number field (`role="spinbutton"`), so screen readers announce its name, value, minimum and maximum.
+- The four pad buttons are named ("Up, plus 1") and skipped by **Tab**, since the arrow keys on the field do the same thing. Screen reader users can still activate them.
+- A polite live region reads the new value when you let go of a pad button, and says when you hit the minimum or maximum.
+
+## Reduced motion
+
+With **reduced motion** switched on, pad buttons no longer sink when pressed and segments switch without a fade. Only their colour changes.
+
+## Props
+
+| Prop            | Type                      | Default      | What it does                                     |
+| --------------- | ------------------------- | ------------ | ------------------------------------------------ |
+| `min`           | `number`                  | `0`          | Lowest value.                                    |
+| `max`           | `number`                  | `100`        | Highest value.                                   |
+| `step`          | `number`                  | `1`          | Up and down move by this. Values snap to it.     |
+| `bigStep`       | `number`                  | `step * 10`  | Left and right move by this.                     |
+| `value`         | `number`                  |              | Controlled value.                                |
+| `defaultValue`  | `number`                  | `0` or `min` | Initial value when uncontrolled.                 |
+| `onValueChange` | `(value: number) => void` |              | Called on every change.                          |
+| `disabled`      | `boolean`                 | `false`      | Disables the control.                            |
+| `invalid`       | `boolean`                 | `false`      | Marks the value as wrong.                        |
+| `muted`         | `boolean`                 | `false`      | Silences this input only.                        |
+| `name`          | `string`                  |              | Posts the value with a form.                     |
+| `id`            | `string`                  |              | Goes on the number field, for `<label htmlFor>`. |
+| `aria-label`    | `string`                  | `"Number"`   | Accessible name of the number field.             |

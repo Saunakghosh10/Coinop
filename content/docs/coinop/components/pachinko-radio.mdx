@@ -1,0 +1,83 @@
+---
+title: Pachinko Radio
+description: A radio group where a ball drops through a field of pegs and lands in the slot you picked.
+---
+
+<ComponentPreview name="pachinko-radio">
+  <LazyDemo name="PachinkoRadioDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/pachinko-radio), with sound.
+
+## Usage
+
+```tsx
+import { PachinkoRadio } from "@/components/ui/pachinko-radio";
+
+const SHIPPING = [
+  { label: "Pickup", value: "pickup" },
+  { label: "Standard", value: "standard" },
+  { label: "Express", value: "express" },
+];
+
+export function ShippingStep() {
+  return (
+    <>
+      <p id="shipping">Shipping</p>
+      <PachinkoRadio
+        aria-labelledby="shipping"
+        name="shipping"
+        options={SHIPPING}
+        defaultValue="standard"
+      />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- Pick a slot and a ball drops from the top, clicks off the pegs on its way down and lands in that slot's cup.
+- Every slot is a real native radio, so `name`, `required`, labels and form posts work as usual.
+- Use two to six options with short labels, one or two words each.
+- An option with `disabled: true` stays in place but cannot be picked.
+- A value set from outside, for example a form reset, moves the ball without a drop.
+- Set `status` to `"success"` or `"error"` after you check the answer.
+
+## Keyboard
+
+| Key                       | What it does                                      |
+| ------------------------- | ------------------------------------------------- |
+| <kbd>Tab</kbd>            | Moves focus to the picked slot, or the first one. |
+| <kbd>←</kbd> <kbd>→</kbd> | Picks the previous or next slot and drops a ball. |
+| <kbd>↑</kbd> <kbd>↓</kbd> | The same as left and right.                       |
+| <kbd>Space</kbd>          | Picks the focused slot.                           |
+
+## Accessibility
+
+- The slots sit in an element with `role="radiogroup"`, named by `aria-label` (default `"Options"`) or `aria-labelledby`.
+- Each radio is named by its visible label.
+- After the ball lands, a polite live region says where, for example "Landed on Express".
+- The peg field is hidden from assistive technology.
+- Each slot is at least 44 pixels wide and 64 tall.
+
+## Reduced motion
+
+With **reduced motion** switched on there is no drop. The ball fades into the slot you pick.
+
+## Props
+
+| Prop              | Type                             | Default     | What it does                                    |
+| ----------------- | -------------------------------- | ----------- | ----------------------------------------------- |
+| `options`         | `{ value, label, disabled? }[]`  |             | The slots, two to six.                          |
+| `value`           | `string \| null`                 |             | Controlled value.                               |
+| `defaultValue`    | `string \| null`                 | `null`      | Initial value when uncontrolled.                |
+| `onValueChange`   | `(value: string) => void`        |             | Called when a slot is picked.                   |
+| `status`          | `"idle" \| "success" \| "error"` | `"idle"`    | The result after you check the answer.          |
+| `disabled`        | `boolean`                        | `false`     | Disables the control.                           |
+| `required`        | `boolean`                        | `false`     | A slot must be picked before the form posts.    |
+| `muted`           | `boolean`                        | `false`     | Silences this input only.                       |
+| `name`            | `string`                         |             | Posts the value with a form.                    |
+| `id`              | `string`                         |             | Goes on the first radio, for `<label htmlFor>`. |
+| `aria-label`      | `string`                         | `"Options"` | Accessible name of the group.                   |
+| `aria-labelledby` | `string`                         |             | Names the group from another element.           |

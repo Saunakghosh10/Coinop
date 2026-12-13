@@ -1,0 +1,45 @@
+---
+title: Reward Burst
+description: "A small burst of coins or confetti from the middle of its parent."
+---
+
+<ComponentPreview name="reward-burst">
+  <LazyDemo name="RewardBurstDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/reward-burst.json
+```
+
+## Usage
+
+```tsx
+import { RewardBurst } from "@/components/ui/reward-burst";
+
+<div className="relative">
+  <Button onClick={claim}>Claim</Button>
+  <RewardBurst trigger={wins} />
+</div>;
+```
+
+## How it behaves
+
+- Change `trigger` to fire one burst. The first value never fires.
+- Pieces are hidden from screen readers and the pointer, capped at 24, and removed when they land.
+- Confetti uses your theme's chart colors.
+- Under reduced motion no pieces fly; the sound still plays.
+- Save it for real wins. A burst on every click stops meaning anything.
+
+## Props
+
+| Prop      | Type                    | Default   |
+| --------- | ----------------------- | --------- |
+| `trigger` | `unknown`               |           |
+| `variant` | `"coins" \| "confetti"` | `"coins"` |
+| `count`   | `number`                | `12`      |
+| `spread`  | `number`                | `64`      |
+| `sound`   | `SoundName \| null`     | `"prize"` |

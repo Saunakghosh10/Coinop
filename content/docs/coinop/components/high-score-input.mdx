@@ -1,0 +1,87 @@
+---
+title: High Score Input
+description: Arcade initials entry. Roll each letter reel to a letter and press Set, like signing a high score table.
+---
+
+<ComponentPreview name="high-score-input">
+  <LazyDemo name="HighScoreInputDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/high-score-input), with sound.
+
+## Usage
+
+```tsx
+import { HighScoreInput } from "@/components/ui/high-score-input";
+
+export function SignTheBoard() {
+  const [status, setStatus] = React.useState<"idle" | "success" | "error">(
+    "idle"
+  );
+
+  return (
+    <>
+      <label htmlFor="initials">Initials</label>
+      <HighScoreInput
+        id="initials"
+        name="initials"
+        status={status}
+        onValueChange={() => setStatus("idle")}
+        onComplete={(name) => setStatus(isFree(name) ? "success" : "error")}
+      />
+    </>
+  );
+}
+```
+
+## How it behaves
+
+- Each slot is a letter reel. Press the arrow above a slot for the next letter and the one below for the previous letter. The reel wraps from 9 back to A.
+- Press **Set** to keep the letter on the active reel and move to the next slot. **Back** takes the last letter off.
+- Tap a filled slot to change it. You can't skip ahead past the first empty slot.
+- The reels are one real text input, so you can also type, paste or autofill the name. A typed letter rolls its reel and moves on. Characters not on the reel are ignored.
+- When every slot is filled, `onComplete` runs. Check the name there and set `status` to `"success"` or `"error"`. It runs again if a letter in a full name changes.
+- With a full name, **Enter** submits the surrounding form as usual.
+
+## Keyboard
+
+| Key                        | What it does                                            |
+| -------------------------- | ------------------------------------------------------- |
+| Letter or digit            | Puts it in the active slot and moves to the next slot.  |
+| `ArrowUp` / `ArrowDown`    | Rolls the active reel to the next or previous letter.   |
+| `ArrowLeft` / `ArrowRight` | Moves between slots, up to the first empty one.         |
+| `Home` / `End`             | First slot, last slot you can reach.                    |
+| `Enter`                    | Sets the letter on the reel. With a full name, submits. |
+| `Backspace` / `Delete`     | Takes the last letter off.                              |
+
+## Accessibility
+
+- The name lives in a real `<input type="text">`. Give it a name with `<label htmlFor>`, `aria-label` or `aria-labelledby`. With none of them and no `id`, the name is `"Initials"`. The title and the hint describe it.
+- The arrow buttons have labels such as "Next letter, letter 2" but stay out of the tab order, because the arrow keys on the input do the same.
+- A polite live region reads the letter on each roll, the full name once it is entered, and the result once you set `status`.
+- With `status="error"` the input gets `aria-invalid`.
+- Every button is at least 44px tall.
+
+## Reduced motion
+
+With **reduced motion** switched on, letters fade in place instead of rolling, and the error shake is skipped.
+
+## Props
+
+| Prop              | Type                             | Default             | What it does                                                        |
+| ----------------- | -------------------------------- | ------------------- | ------------------------------------------------------------------- |
+| `length`          | `number`                         | `3`                 | Number of letters.                                                  |
+| `value`           | `string`                         |                     | Controlled value.                                                   |
+| `defaultValue`    | `string`                         | `""`                | Initial value when uncontrolled.                                    |
+| `onValueChange`   | `(value: string) => void`        |                     | Called on every change.                                             |
+| `onComplete`      | `(value: string) => void`        |                     | Called when a change leaves every slot filled.                      |
+| `status`          | `"idle" \| "success" \| "error"` | `"idle"`            | The result after you check the name.                                |
+| `characters`      | `string`                         | `"A–Z0–9"`          | The characters on each reel, in order. Upper case.                  |
+| `title`           | `string`                         | `"Enter your name"` | The line above the reels.                                           |
+| `disabled`        | `boolean`                        | `false`             | Disables the control.                                               |
+| `required`        | `boolean`                        |                     | Marks the input required for form validation.                       |
+| `muted`           | `boolean`                        | `false`             | Silences this input only.                                           |
+| `name`            | `string`                         |                     | Posts the value with a form.                                        |
+| `id`              | `string`                         |                     | Goes on the text input, for `<label htmlFor>`.                      |
+| `aria-label`      | `string`                         | `"Initials"`        | Accessible name of the text input. Not applied when an `id` is set. |
+| `aria-labelledby` | `string`                         |                     | Id of the element that names the input.                             |

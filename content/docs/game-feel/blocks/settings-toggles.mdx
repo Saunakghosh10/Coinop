@@ -1,0 +1,22 @@
+---
+title: Settings Toggles
+description: "A settings card where every switch is a Coinop coin-drop toggle, wired to the shared mute and sound pack."
+---
+
+<ComponentPreview name="settings-toggles">
+  <LazyDemo name="SettingsTogglesDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/settings-toggles.json
+```
+
+## What it shows
+
+- "Game sound" is the global Coinop mute. Turning it off silences every input on the page.
+- The sound pack picker changes the voice of every sound at once.
+- A quiet "Saved" note pops each time something changes.

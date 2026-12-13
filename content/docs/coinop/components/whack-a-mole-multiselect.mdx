@@ -1,0 +1,84 @@
+---
+title: Whack-a-Mole Multiselect
+description: A checkbox group played as whack-a-mole. Every option is a mole in a hole; bonk one to pick it and it pops up, bonk it again and it ducks back down.
+---
+
+<ComponentPreview name="whack-a-mole-multiselect">
+  <LazyDemo name="WhackAMoleMultiselectDemo" />
+</ComponentPreview>
+
+[Play it full screen](/play/whack-a-mole-multiselect), with sound.
+
+## Usage
+
+```tsx
+import { WhackAMoleMultiselect } from "@/components/ui/whack-a-mole-multiselect";
+
+const TOPICS = [
+  { label: "Product news", value: "product" },
+  { label: "Changelog", value: "changelog" },
+  { label: "Events", value: "events" },
+];
+
+export function EmailTopics() {
+  const [topics, setTopics] = React.useState<string[]>([]);
+  return (
+    <WhackAMoleMultiselect
+      aria-label="Email topics"
+      name="topics"
+      options={TOPICS}
+      max={2}
+      value={topics}
+      onValueChange={setTopics}
+    />
+  );
+}
+```
+
+## How it behaves
+
+- Each mole is a real checkbox with its label under the hole. Click or tap a mole to pick it: the mallet comes down, the mole is squashed for a moment, then it stands up and stays up.
+- Bonk a picked mole again to drop it. It ducks back into the hole.
+- Moles peek out of the hole on hover and on keyboard focus, so you can see which one you are about to hit.
+- With `max` set, the board refuses a pick once it is full. The mole stays down, the deny sound plays, and the reason is announced: "Pick up to 3. Bonk one down first."
+- The counter in the footer shows how many are picked, and the limit if there is one.
+- Set `status` to `"success"` or `"error"` after you check the picks. Success rings the board green and plays a chime; error rings it red, shakes it and marks every checkbox invalid. Say what happened in your own text next to the board.
+- Picks keep the order of `options`, so the value you get and the form post are stable.
+- With `name` set, every picked mole posts its value in a plain form, like any checkbox group.
+
+## Keyboard
+
+| Key                 | What it does                                              |
+| ------------------- | --------------------------------------------------------- |
+| `Tab` / `Shift+Tab` | Moves between the moles                                   |
+| `Space`             | Bonks the focused mole: picks it, or drops it if it is up |
+
+## Accessibility
+
+- The board is a `group` named by `aria-label` or `aria-labelledby`. Each mole is a native checkbox with a visible text label, so screen readers read "Changelog, checkbox, checked".
+- A polite live region announces each pick and drop with the running count, and the limit when the board is full.
+- On `status="error"` every checkbox gets `aria-invalid`.
+- Disabled moles stay in place, greyed out, and are skipped by `Tab`.
+- Sound is off until the first click or key press, and the `muted` prop silences this input only.
+
+## Reduced motion
+
+With **reduced motion** switched on, moles jump straight up or down. There is no mallet swing, squash, peek or shake.
+
+## Props
+
+| Prop              | Type                             | Default     | What it does                              |
+| ----------------- | -------------------------------- | ----------- | ----------------------------------------- |
+| `options`         | `WhackAMoleOption[]`             |             | The moles: `{ label, value, disabled? }`. |
+| `value`           | `string[]`                       |             | Controlled picks.                         |
+| `defaultValue`    | `string[]`                       | `[]`        | Initial picks when uncontrolled.          |
+| `onValueChange`   | `(value: string[]) => void`      |             | Called on every pick and drop.            |
+| `max`             | `number`                         |             | Most moles that can be up at once.        |
+| `status`          | `"idle" \| "success" \| "error"` | `"idle"`    | The result after you check the picks.     |
+| `disabled`        | `boolean`                        | `false`     | Disables every mole.                      |
+| `muted`           | `boolean`                        | `false`     | Silences this input only.                 |
+| `name`            | `string`                         |             | Posts each picked value with a form.      |
+| `id`              | `string`                         |             | Goes on the board.                        |
+| `aria-label`      | `string`                         | `"Options"` | Accessible name of the group.             |
+| `aria-labelledby` | `string`                         |             | Points at a visible label instead.        |
+| `className`       | `string`                         |             | Classes for the board.                    |

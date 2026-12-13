@@ -1,0 +1,41 @@
+---
+title: Count Up
+description: "A number that rolls to its new value, like a score counter."
+---
+
+<ComponentPreview name="count-up">
+  <LazyDemo name="CountUpDemo" />
+</ComponentPreview>
+
+## Install
+
+Replace `localhost:3000` with the address this site is served from.
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/count-up.json
+```
+
+## Usage
+
+```tsx
+import { CountUp } from "@/components/ui/count-up";
+
+<CountUp value={total} format={(n) => `$${n.toFixed(2)}`} />;
+```
+
+## How it behaves
+
+- Digits use tabular figures, so the width does not jitter while they roll.
+- Screen readers get only the final value, from a hidden copy. The rolling digits are hidden from them.
+- `tickSound` ticks at most every 60ms while the number rolls.
+- Under reduced motion the number jumps.
+
+## Props
+
+| Prop        | Type                        | Default                |
+| ----------- | --------------------------- | ---------------------- |
+| `value`     | `number`                    |                        |
+| `duration`  | `number`                    | `600`                  |
+| `format`    | `(value: number) => string` | rounded, locale format |
+| `tickSound` | `SoundName`                 | none                   |
+| `fromZero`  | `boolean`                   | `false`                |
