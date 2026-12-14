@@ -47,7 +47,9 @@ const FLOOR = 204;
 const BIN_X = 52;
 const WALL_X = 96;
 const PLAY_LEFT = 108;
-const PLAY_RIGHT = 348;
+// The open claw reaches about 44 either side of its slot, so the last slot sits
+// far enough in for it to stay inside the glass (x = 350).
+const PLAY_RIGHT = 336;
 const GRAVITY = 1900;
 const PALETTE = [
   "#ff7a1a",

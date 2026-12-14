@@ -63,6 +63,10 @@ const GRAB_RADIUS = 46;
 const DOTS = 9;
 const AUTO_MS = 260;
 const AUTO_FLIGHT = 0.46;
+/** How long a stuck pellet takes to settle into the bullseye. */
+const SEAT_MS = 150;
+/** Where a seated pellet rests: the middle of the target's face. */
+const SEAT = { x: TARGET.x - 3, y: TARGET.y };
 
 interface Sim {
   mode: Mode;
@@ -86,6 +90,9 @@ interface Sim {
   bounces: number;
   dud: boolean;
   stretchStep: number;
+  seatT: number;
+  seatFromX: number;
+  seatFromY: number;
 }
 
 const DOT_IDS = Array.from({ length: DOTS }, (_, i) => `dot-${i}`);
@@ -136,8 +143,27 @@ const checkHit = (s: Sim, prevX: number, prevY: number) => {
     s.mode = "stuck";
     s.x = HIT_X;
     s.y = crossY;
+    s.seatT = 0;
+    s.seatFromX = HIT_X;
+    s.seatFromY = crossY;
     s.tiltV += 190 + Math.min(120, Math.abs(s.vx) / 6);
   }
+};
+
+/**
+ * A stuck pellet slides from where it struck into the bullseye, so a shot
+ * that clipped the edge of the target never hangs off its rim.
+ */
+const stepSeat = (s: Sim, dt: number) => {
+  if (s.mode !== "stuck" || s.seatT >= SEAT_MS) {
+    return false;
+  }
+  s.seatT = Math.min(SEAT_MS, s.seatT + dt * 1000);
+  const t = s.seatT / SEAT_MS;
+  const eased = 1 - (1 - t) ** 3;
+  s.x = s.seatFromX + (SEAT.x - s.seatFromX) * eased;
+  s.y = s.seatFromY + (SEAT.y - s.seatFromY) * eased;
+  return true;
 };
 
 const bounce = (s: Sim, dt: number, onThud: (volume: number) => void) => {
@@ -179,9 +205,16 @@ const stepFlight = (s: Sim, dt: number, onThud: (volume: number) => void) => {
   }
 };
 
+/** True while the pellet sits in the pouch, so the band follows it. */
+const isHeld = (s: Sim) =>
+  s.mode === "aim" ||
+  s.mode === "auto" ||
+  (s.mode === "rest" &&
+    Math.hypot(s.x - ANCHOR.x - s.pullX, s.y - ANCHOR.y - s.pullY) < 1);
+
 /** The empty band snaps back and rings. True while it is still moving. */
 const stepBand = (s: Sim, dt: number) => {
-  if (s.mode !== "fly" && s.mode !== "stuck") {
+  if (isHeld(s)) {
     return false;
   }
   const ax = 900 * (ANCHOR.x - s.bandX) - 16 * s.bandVX;
@@ -379,6 +412,9 @@ export const SlingshotSubmit = ({
     mode: "rest",
     pullX: 0,
     pullY: 0,
+    seatFromX: 0,
+    seatFromY: 0,
+    seatT: SEAT_MS,
     stretchStep: 0,
     tilt: 0,
     tiltV: 0,
@@ -416,7 +452,7 @@ export const SlingshotSubmit = ({
 
   const paint = React.useCallback(() => {
     const s = sim.current;
-    const holding = s.mode === "rest" || s.mode === "aim" || s.mode === "auto";
+    const holding = isHeld(s);
     const pouchX = holding ? s.x : s.bandX;
     const pouchY = holding ? s.y : s.bandY;
     bandRef.current?.setAttribute(
@@ -425,7 +461,11 @@ export const SlingshotSubmit = ({
     );
     const pellet = pelletRef.current;
     if (pellet) {
-      let transform = `translate(${s.x} ${s.y})`;
+      // A stuck pellet rides the target as it rocks back on its post.
+      let transform =
+        s.mode === "stuck"
+          ? `rotate(${s.tilt} ${TARGET.x + 6} ${GROUND}) translate(${s.x} ${s.y})`
+          : `translate(${s.x} ${s.y})`;
       if (s.mode === "fly") {
         const speed = Math.hypot(s.vx, s.vy);
         const angle = (Math.atan2(s.vy, s.vx) * 180) / Math.PI;
@@ -529,10 +569,17 @@ export const SlingshotSubmit = ({
       } else if (s.mode === "fly") {
         stepFlight(s, dt, (volume) => sound("thud", { volume }));
       }
+      if (live.current.reduced && s.mode === "stuck") {
+        // No slide under reduced motion: it lands in the bullseye at once.
+        Object.assign(s, { seatT: SEAT_MS, x: SEAT.x, y: SEAT.y });
+      }
+      const seat = stepSeat(s, dt);
       const band = stepBand(s, dt);
       const tilt = stepTilt(s, dt);
       const alpha = stepAlpha(s, dt);
-      return band || tilt || alpha || s.mode === "auto" || s.mode === "fly";
+      return (
+        seat || band || tilt || alpha || s.mode === "auto" || s.mode === "fly"
+      );
     },
     [sound]
   );
@@ -678,7 +725,12 @@ export const SlingshotSubmit = ({
       return;
     }
     if (live.current.reduced) {
-      Object.assign(s, { mode: "stuck", x: HIT_X, y: TARGET.y });
+      Object.assign(s, {
+        mode: "stuck",
+        seatT: SEAT_MS,
+        x: SEAT.x,
+        y: SEAT.y,
+      });
       paint();
       pelletRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 160,

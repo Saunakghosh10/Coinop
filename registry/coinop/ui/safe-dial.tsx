@@ -75,12 +75,15 @@ const sanitize = (text: string, length: number) =>
 const pointerAngle = (x: number, y: number) =>
   mod((Math.atan2(x, -y) * 180) / Math.PI, 360);
 
+/** Rounded so the server and the browser print the same SVG numbers. */
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
+
 const NUMBERS = Array.from({ length: DIGITS }, (_, digit) => {
   const rad = (digit * STEP * Math.PI) / 180;
   return {
     digit,
-    x: C + NUMBER_R * Math.sin(rad),
-    y: C - NUMBER_R * Math.cos(rad),
+    x: r3(C + NUMBER_R * Math.sin(rad)),
+    y: r3(C - NUMBER_R * Math.cos(rad)),
   };
 });
 
@@ -91,10 +94,10 @@ const TICKS = Array.from({ length: DIGITS * 5 }, (_, i) => {
   return {
     id: `t${i}`,
     major,
-    x1: C + r0 * Math.sin(rad),
-    x2: C + (RING_R - 2) * Math.sin(rad),
-    y1: C - r0 * Math.cos(rad),
-    y2: C - (RING_R - 2) * Math.cos(rad),
+    x1: r3(C + r0 * Math.sin(rad)),
+    x2: r3(C + (RING_R - 2) * Math.sin(rad)),
+    y1: r3(C - r0 * Math.cos(rad)),
+    y2: r3(C - (RING_R - 2) * Math.cos(rad)),
   };
 });
 
@@ -102,10 +105,10 @@ const GRIPS = Array.from({ length: 24 }, (_, i) => {
   const rad = (i * 15 * Math.PI) / 180;
   return {
     id: `g${i}`,
-    x1: C + (KNOB_R - 5) * Math.sin(rad),
-    x2: C + KNOB_R * Math.sin(rad),
-    y1: C - (KNOB_R - 5) * Math.cos(rad),
-    y2: C - KNOB_R * Math.cos(rad),
+    x1: r3(C + (KNOB_R - 5) * Math.sin(rad)),
+    x2: r3(C + KNOB_R * Math.sin(rad)),
+    y1: r3(C - (KNOB_R - 5) * Math.cos(rad)),
+    y2: r3(C - KNOB_R * Math.cos(rad)),
   };
 });
 

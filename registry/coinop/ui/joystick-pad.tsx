@@ -56,6 +56,9 @@ export interface JoystickPadProps {
 const FIELD = 176;
 const BASE = 128;
 const KNOB = 52;
+/** The point travels this far inside the field edge, so the 16px marker is
+ * never clipped by the rounded, overflow-hidden field at the extremes. */
+const INSET = 10;
 /** How far the knob can travel from the centre. */
 const THROW = (BASE - KNOB) / 2;
 /** Seconds to cross the whole field at full push. */
@@ -196,8 +199,8 @@ export const JoystickPad = ({
     if (!rect) {
       return valueRef.current;
     }
-    const fx = (event.clientX - rect.left) / rect.width;
-    const fy = (event.clientY - rect.top) / rect.height;
+    const fx = (event.clientX - rect.left - INSET) / (rect.width - INSET * 2);
+    const fy = (event.clientY - rect.top - INSET) / (rect.height - INSET * 2);
     return { x: snap(min + fx * span), y: snap(min + fy * span) };
   };
 
@@ -373,8 +376,8 @@ export const JoystickPad = ({
     commit({ ...valueRef.current, [axis]: n });
   };
 
-  const px = ((value.x - min) / span) * 100;
-  const py = ((value.y - min) / span) * 100;
+  const px = `calc(${INSET}px + (100% - ${INSET * 2}px) * ${(value.x - min) / span})`;
+  const py = `calc(${INSET}px + (100% - ${INSET * 2}px) * ${(value.y - min) / span})`;
   const springBack = dragging !== "stick" && !reduced;
 
   const slider = (axis: "x" | "y") => (
@@ -444,18 +447,18 @@ export const JoystickPad = ({
               "absolute inset-y-0 w-px bg-foreground/25 transition-colors",
               focusAxis === "x" && "bg-primary"
             )}
-            style={{ left: `${px}%` }}
+            style={{ left: px }}
           />
           <span
             className={cn(
               "absolute inset-x-0 h-px bg-foreground/25 transition-colors",
               focusAxis === "y" && "bg-primary"
             )}
-            style={{ top: `${py}%` }}
+            style={{ top: py }}
           />
           <span
             className="absolute size-4 -translate-1/2 rounded-full border-2 border-primary bg-background shadow-sm"
-            style={{ left: `${px}%`, top: `${py}%` }}
+            style={{ left: px, top: py }}
           />
         </div>
 

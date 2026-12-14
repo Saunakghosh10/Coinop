@@ -54,6 +54,17 @@ const clampMax = (max: number) => Math.min(7, Math.max(3, Math.round(max)));
 const defaultRingLabel = (value: number, max: number) =>
   `${value} out of ${max}`;
 
+/**
+ * Screen pixels per CSS pixel, from any CSS zoom or scale on an ancestor.
+ * Bounding rects are in screen pixels, translates in CSS pixels.
+ */
+const zoomOf = (el: HTMLElement | null) => {
+  if (!el?.offsetWidth) {
+    return 1;
+  }
+  return el.getBoundingClientRect().width / el.offsetWidth || 1;
+};
+
 /** Lift each ring a little more the closer it sits to the middle. */
 const ringLift = (index: number, count: number) => {
   const middle = (count - 1) / 2;
@@ -181,8 +192,11 @@ export const SkeeBallRating = ({
       ball.style.transform = "";
       const home = ball.getBoundingClientRect();
       const target = hole.getBoundingClientRect();
-      const tx = target.left + target.width / 2 - (home.left + home.width / 2);
-      const ty = target.top + target.height / 2 - (home.top + home.height / 2);
+      const k = zoomOf(laneRef.current);
+      const tx =
+        (target.left + target.width / 2 - (home.left + home.width / 2)) / k;
+      const ty =
+        (target.top + target.height / 2 - (home.top + home.height / 2)) / k;
       const at = (t: number, lift = 0) =>
         `translate(${start.dx + (tx - start.dx) * t}px, ${
           start.dy + (ty - start.dy) * t - lift
@@ -292,8 +306,9 @@ export const SkeeBallRating = ({
       return;
     }
     // The ball follows the finger a short way, mostly up the lane.
-    current.dx = Math.max(-40, Math.min(40, event.clientX - current.x));
-    current.dy = Math.max(-48, Math.min(8, event.clientY - current.y));
+    const k = zoomOf(laneRef.current);
+    current.dx = Math.max(-40, Math.min(40, (event.clientX - current.x) / k));
+    current.dy = Math.max(-48, Math.min(8, (event.clientY - current.y) / k));
     setBallOffset(current.dx, current.dy);
   };
 

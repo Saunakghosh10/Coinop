@@ -2,7 +2,13 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { play } from "@/registry/coinop/lib/coinop";
 import { MarqueeField } from "@/registry/coinop/ui/marquee-field";
+
+vi.mock(import("@/registry/coinop/lib/coinop"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  play: vi.fn<typeof play>(),
+}));
 
 const stubReducedMotion = (reduce: boolean) => {
   vi.spyOn(window, "matchMedia").mockImplementation(
@@ -30,6 +36,8 @@ const setup = () => userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
 describe(MarqueeField, () => {
   beforeEach(() => {
+    // jsdom has no Web Animations getAnimations; nothing is running anyway.
+    Element.prototype.getAnimations ??= () => [];
     vi.useFakeTimers({ shouldAdvanceTime: true });
   });
 
@@ -212,6 +220,29 @@ describe(MarqueeField, () => {
       </MarqueeField>
     );
     expect(bulbStates(container)).toStrictEqual(new Set(["off"]));
+  });
+
+  it("should stop the success chase sounds when the status turns to error mid-chase", () => {
+    const { rerender } = render(
+      <MarqueeField label="Name">
+        <input />
+      </MarqueeField>
+    );
+    rerender(
+      <MarqueeField label="Name" status="success">
+        <input />
+      </MarqueeField>
+    );
+    rerender(
+      <MarqueeField label="Name" status="error">
+        <input />
+      </MarqueeField>
+    );
+    vi.mocked(play).mockClear();
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(vi.mocked(play)).not.toHaveBeenCalled();
   });
 
   it("should show a Required note without setting required on the field when required", () => {

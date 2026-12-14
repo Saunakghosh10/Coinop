@@ -37,6 +37,11 @@ const xSlider = (name = "X") =>
 const ySlider = (name = "Y") =>
   screen.getByRole("slider", { name }) as HTMLInputElement;
 
+const Controlled = () => {
+  const [v, setV] = React.useState({ x: 10, y: 10 });
+  return <JoystickPad value={v} onValueChange={setV} />;
+};
+
 describe(JoystickPad, () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -214,10 +219,6 @@ describe(JoystickPad, () => {
 
   it("should follow the parent when a controlled value changes", async () => {
     const user = userEvent.setup();
-    const Controlled = () => {
-      const [v, setV] = React.useState({ x: 10, y: 10 });
-      return <JoystickPad value={v} onValueChange={setV} />;
-    };
     render(<Controlled />);
     xSlider().focus();
     await user.keyboard("{ArrowRight}{ArrowRight}{ArrowDown}");
@@ -287,16 +288,33 @@ describe(JoystickPad, () => {
     );
     const field = fieldOf(container);
     // jsdom has no layout: give the field a 200 x 200 box at the origin.
+    // The point travels inside a 10px inset, so 25% sits at 10 + 180 * 0.25.
     vi.spyOn(field, "getBoundingClientRect").mockReturnValue(
       DOMRect.fromRect({ height: 200, width: 200, x: 0, y: 0 })
     );
     await user.pointer({
-      coords: { clientX: 50, clientY: 150 },
+      coords: { clientX: 55, clientY: 145 },
       keys: "[MouseLeft]",
       target: field,
     });
     expect(onValueChange).toHaveBeenLastCalledWith({ x: 25, y: 75 });
     expect(onValueCommit).toHaveBeenLastCalledWith({ x: 25, y: 75 });
+  });
+
+  it("should reach the very edge of the range when the field is pressed inside its inset", async () => {
+    const user = userEvent.setup();
+    const onValueCommit = vi.fn<(value: JoystickValue) => void>();
+    const { container } = render(<JoystickPad onValueCommit={onValueCommit} />);
+    const field = fieldOf(container);
+    vi.spyOn(field, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ height: 200, width: 200, x: 0, y: 0 })
+    );
+    await user.pointer({
+      coords: { clientX: 4, clientY: 196 },
+      keys: "[MouseLeft]",
+      target: field,
+    });
+    expect(onValueCommit).toHaveBeenLastCalledWith({ x: 0, y: 100 });
   });
 
   it("should ignore field presses when disabled", async () => {

@@ -207,7 +207,9 @@ export const PachinkoRadio = ({
         land(index);
         return;
       }
-      const { width, height } = board.getBoundingClientRect();
+      // Layout size, not the bounding rect: under a CSS zoom or scale the
+      // rect is scaled too, and the translate below would overshoot.
+      const { offsetWidth: width, offsetHeight: height } = board;
       const points = pathTo(index, slots);
       const last = points.length - 1;
       const frames: Keyframe[] = points.map((point, i) => ({

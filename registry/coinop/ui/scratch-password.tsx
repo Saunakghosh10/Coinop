@@ -271,12 +271,13 @@ export const ScratchPassword = ({
     };
   }, []);
 
-  // One character's width in the mono font, plus the gap.
+  // One character's width in the mono font, plus the gap. Layout pixels, not
+  // screen pixels, so it matches `localX` when an ancestor is zoomed.
   React.useLayoutEffect(() => {
     const measure = () => {
       const el = measureRef.current;
       if (el) {
-        setAdvance(el.getBoundingClientRect().width / 10 + GAP);
+        setAdvance(el.offsetWidth / 10 + GAP);
       }
     };
     measure();

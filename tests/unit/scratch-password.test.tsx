@@ -34,6 +34,20 @@ const Labelled = (props: React.ComponentProps<typeof ScratchPassword>) => (
   </>
 );
 
+const setup = () => userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+
+const Controlled = () => {
+  const [v, setV] = React.useState("");
+  return (
+    <>
+      <Labelled value={v} onValueChange={setV} />
+      <button type="button" onClick={() => setV("")}>
+        Clear
+      </button>
+    </>
+  );
+};
+
 describe(ScratchPassword, () => {
   beforeEach(() => {
     installFakeAudio();
@@ -48,9 +62,6 @@ describe(ScratchPassword, () => {
     window.matchMedia = originalMatchMedia;
     HTMLCanvasElement.prototype.getContext = originalGetContext;
   });
-
-  const setup = () =>
-    userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
   it("should render a password input named by its label when rendered with defaults", () => {
     render(<Labelled />);
@@ -167,17 +178,6 @@ describe(ScratchPassword, () => {
   });
 
   it("should follow the parent when a controlled value is updated", async () => {
-    const Controlled = () => {
-      const [v, setV] = React.useState("");
-      return (
-        <>
-          <Labelled value={v} onValueChange={setV} />
-          <button type="button" onClick={() => setV("")}>
-            Clear
-          </button>
-        </>
-      );
-    };
     const user = setup();
     render(<Controlled />);
     await user.type(field(), "xyz");
@@ -254,5 +254,44 @@ describe(ScratchPassword, () => {
     await act(() => vi.advanceTimersByTimeAsync(10));
     expect(field()).toHaveAttribute("type", "password");
     expect(field().value).toBe("pw");
+  });
+
+  it("should put the caret on the tapped tile when an ancestor is zoomed", () => {
+    // A zoom of 1.6 like the play page: screen pixels are 1.6x layout pixels.
+    const zoom = 1.6;
+    const restore = [
+      vi
+        .spyOn(HTMLElement.prototype, "offsetWidth", "get")
+        .mockImplementation(function width(this: HTMLElement) {
+          return this.textContent === "0000000000" ? 108 : 355;
+        }),
+      // Wide enough for the text, so the field does not scroll.
+      vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(355),
+      vi
+        .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+        .mockImplementation(function rect(this: HTMLElement) {
+          const width = (this.textContent === "0000000000" ? 108 : 355) * zoom;
+          return {
+            bottom: 40,
+            height: 40,
+            left: 0,
+            right: width,
+            top: 0,
+            width,
+            x: 0,
+            y: 0,
+          } as DOMRect;
+        }),
+    ];
+    render(<Labelled defaultValue="hunter2!" />);
+    // Layout: 14px padding, then 16.8px per tile (10.8px glyph + 6px gap).
+    // The left edge of tile 3 is at 14 + 3 * 16.8 layout px.
+    const clientX = (14 + 3 * 16.8 + 2) * zoom;
+    fireEvent.pointerDown(field(), { button: 0, clientX, clientY: 20 });
+    fireEvent.pointerUp(field(), { clientX, clientY: 20 });
+    expect(field().selectionStart).toBe(3);
+    for (const spy of restore) {
+      spy.mockRestore();
+    }
   });
 });

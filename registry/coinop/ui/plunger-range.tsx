@@ -391,7 +391,9 @@ export const PlungerRange = ({
       return;
     }
     event.preventDefault();
-    rangeRef.current?.focus({ preventScroll: true });
+    // A script focus counts as keyboard focus, so say it is not: the ring is
+    // only for keyboard users.
+    rangeRef.current?.focus({ focusVisible: false, preventScroll: true });
     event.currentTarget.setPointerCapture(event.pointerId);
     drag.current = { lastBucket: 0, pulling: false, x: event.clientX };
   };

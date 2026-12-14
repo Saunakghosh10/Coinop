@@ -205,6 +205,16 @@ export const MarqueeField = ({
     const lit = bulbRefs.current
       .slice(0, layout.length)
       .filter((bulb): bulb is HTMLSpanElement => bulb !== null);
+    // A new outcome replaces the last one: stop its queued sounds and lights.
+    for (const t of timers.current) {
+      window.clearTimeout(t);
+    }
+    timers.current = [];
+    for (const bulb of lit) {
+      for (const animation of bulb.getAnimations()) {
+        animation.cancel();
+      }
+    }
     if (status === "success") {
       const step = 28;
       if (still) {

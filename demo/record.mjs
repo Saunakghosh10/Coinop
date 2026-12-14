@@ -262,7 +262,9 @@ const CLIPS = {
     await glide(page, mid, aim, 500);
     await page.waitForTimeout(550);
     await page.mouse.up();
-    await page.waitForTimeout(2700);
+    // The shot flies, sits in the bullseye while the send is pending, then
+    // turns "Sent": hold long enough for the payoff to read.
+    await page.waitForTimeout(4200);
   },
   "slot-otp": async (page) => {
     const reels = await center(page.locator('[data-slot="slot-otp"] input'));
